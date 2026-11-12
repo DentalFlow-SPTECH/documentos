@@ -142,3 +142,5 @@ Leia apenas as fontes pertinentes à tarefa. A economia de contexto depende dess
 ## Clínicas, finalização e relatórios
 
 A [entrega de 08/10/2026](0_Context/c_delivery/dental_flow_ap_clinic_SPC_frontend_clinic_reports.md) registra as decisões adotadas, o contrato de dados aditivo, a evidência executada e as dependências abertas. Telas aprovadas, capturas da aplicação, cenário fictício, gerador e servidor da origem isolada ficam em `1_SPC/c_design/dental_flow_ap_clinic_SPC_frontend_clinic_reports/`. A ficha [Relatórios](_brain/module/dental_flow_ap_clinic_SPC_report.md) foi acrescentada ao brain.
+
+- [Publicação e execução dos containers](1_SPC/e_operation/dental_flow_cd_infrastructure_SPC_container_delivery.md)

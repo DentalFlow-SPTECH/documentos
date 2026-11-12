@@ -1,8 +1,12 @@
 ---
 kind: task
-status: implemented_and_validated
+status: implemented_pending_runtime_validation
 ---
-# Tarefa atual — Entrega SDD
+# Tarefa atual — Publicação de containers
+
+Implementação em 12/11/2026: pipelines independentes de frontend/backend, imagens públicas no Docker Hub e infra executável com `docker compose up`. [Fonte e evidências](../../1_SPC/e_operation/dental_flow_cd_infrastructure_SPC_container_delivery.md). Publicação e validação integrada pendentes.
+
+## Histórico — Entrega SDD
 
 Revisão documental de 29/10/2026: [planilha e Markdown SDD](../module/dental_flow_ap_clinic_SPC_sdd.md) alinhados ao frontend integrado no commit `87fbfcd0148346079a5476bd37de54cbea5c4f5d`. Preserva IDs antigos e explicita módulos ausentes. Código do frontend não alterado nesta tarefa. Validação: lint, 32 unitários e build aprovados; 60 E2E aprovados, 12 ignorados, sem falha, com API simulada. Commit e push do repositório de documentos autorizados pelo usuário em 29/10/2026; publicação da aplicação fora desta entrega.
 

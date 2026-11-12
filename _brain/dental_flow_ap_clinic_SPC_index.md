@@ -25,3 +25,5 @@ Use este mapa quando precisar localizar informação. Uma correção simples pod
 - [Design/SDD](../1_SPC/c_design/dental_flow_ap_clinic_SPC_design.md) e [planilha SDD](../0_Context/b_brief/dental_flow_ap_clinic_SPC_frontend_brief.xlsx): revisados contra o código atual, com auditoria dos requisitos originais.
 
 Abra apenas as fontes que afetam a tarefa. Confirme código e estado Git; fichas não são prova atual de execução. Atualize uma ficha quando mudar sua fonte, sem copiar documentos completos ou histórico de conversa.
+
+- [Infraestrutura e publicação](module/dental_flow_cd_infrastructure_SPC_delivery.md)

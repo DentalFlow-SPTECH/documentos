@@ -1,5 +1,11 @@
 # Execução e verificação local do frontend
 
+## Execução por containers — 12/11/2026
+
+A entrega atual usa imagens públicas de frontend/backend e MySQL via Compose, conforme a [fonte operacional](dental_flow_cd_infrastructure_SPC_container_delivery.md). Os trechos abaixo sobre snapshot local e acesso demonstrativo registram etapas anteriores; o sistema integrado atual usa a API e sessão em sessionStorage, conforme o README do frontend. Esta atualização de infraestrutura não altera contratos funcionais.
+
+## Registro anterior
+
 A [prévia de odontograma/procedimentos/Painel](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_frontend_odontogram_procedures.md) usa servidor separado em 4189 e o build existente. Os scripts/artefatos ficam fora do repositório de aplicação; a entrega explica geração e verificação. Não confundir essa prova de propostas com cadastro integrado ou nova execução da suíte completa.
 
 Os repositórios `frontend` e `documentos` devem estar lado a lado para os links locais. No repositório `frontend`, use Node.js 22.12 ou superior (verificado nesta refatoração com Node 24.19.0) e npm.

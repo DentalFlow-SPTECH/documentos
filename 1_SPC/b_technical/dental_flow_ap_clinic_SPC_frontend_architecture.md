@@ -1,5 +1,11 @@
 # Arquitetura do frontend
 
+## Execução por containers — 12/11/2026
+
+A entrega atual usa imagens públicas de frontend/backend e MySQL via Compose, conforme a [fonte operacional](../e_operation/dental_flow_cd_infrastructure_SPC_container_delivery.md). Os trechos abaixo sobre snapshot local e acesso demonstrativo registram etapas anteriores; o sistema integrado atual usa a API e sessão em sessionStorage, conforme o README do frontend. Esta atualização de infraestrutura não altera contratos funcionais.
+
+## Registro anterior
+
 Decisão de destino confirmada: React + Vite + JavaScript/JSX + CSS Modules + MVVM. Estado da implementação e verificações: [plano de execução](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_frontend_refactor.md).
 
 ## Responsabilidades
