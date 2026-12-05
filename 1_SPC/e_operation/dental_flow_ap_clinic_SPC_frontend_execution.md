@@ -2,7 +2,7 @@
 
 ## Execução por containers — 12/11/2026
 
-A entrega atual usa imagens públicas de frontend/backend e MySQL via Compose, conforme a [fonte operacional](dental_flow_cd_infrastructure_SPC_container_delivery.md). Os trechos abaixo sobre snapshot local e acesso demonstrativo registram etapas anteriores; o sistema integrado atual usa a API e sessão em sessionStorage, conforme o README do frontend. Esta atualização de infraestrutura não altera contratos funcionais.
+A entrega atual usa imagens públicas de frontend/backend e MySQL via Compose, conforme a [fonte operacional](dental_flow_cd_infrastructure_SPC_container_delivery.md). Os trechos abaixo sobre snapshot local e acesso demonstrativo registram etapas anteriores; o sistema integrado atual usa a API com sessão JWT (token em memória e cookie HttpOnly de renovação, desde 05/12/2026), conforme o README do frontend. Esta atualização de infraestrutura não altera contratos funcionais.
 
 ## Registro anterior
 

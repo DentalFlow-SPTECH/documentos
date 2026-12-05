@@ -1527,7 +1527,7 @@ Checklist verificável; itens sem conclusão ficam abertos. Testes automatizados
 - [Tokens] Há medidas literais em CSS sem token → Aliases documentais de medida/tipografia marcados derivados; não foram adicionados ao código.
 - [Acessibilidade] Meta 44x44 não é universal nos controles existentes → sm=38 px, chips=40 px e alguns links=36 px são pendência de meta do projeto; não declarar conformidade integral.
 - [Acessibilidade] --input sobre --card fica abaixo de 3:1; placeholder #8A9397 sobre branco abaixo de 4,5:1 → Registrar pendência de contraste; não modificar o frontend nesta entrega documental.
-- [Segurança] HTTP Basic provisório guarda credenciais codificadas na sessão → Registrar limitação e dependência de HTTPS/JWT futuro sem afirmar migração aprovada.
+- [Segurança] Resolvido em 05/12/2026: JWT substitui o HTTP Basic; o navegador não guarda mais senha nem token. Uso em produção continua dependendo de HTTPS.
 - [Agenda] Conflito não é bloqueado pela API/cliente → Descrever aviso com opção de salvar; não prometer prevenção de dupla marcação.
 - [Paciente] Validação de CPF confere quantidade de dígitos no cliente → Não afirmar validação dos dígitos verificadores ou unicidade sem evidência da API.
 - [Mapa] Texto de fechamento diz que os valores passam a valer no painel; aviso do painel diz que aparecem quando mapas são lançados → Descrever ambos literalmente. Conferir regra de inclusão de ABERTO/FECHADO no backend antes de prometer apenas fechados.
@@ -1546,7 +1546,7 @@ Frontend inspecionado em 29/10/2026, commit 87fbfcd0148346079a5476bd37de54cbea5c
 
 Views JSX renderizam componentes; ViewModels gerenciam consultas, estado e comandos; Models puros validam e montam payloads; Repositories usam src/data/api. Lookups resolvem IDs de pacientes/dentistas/procedimentos. Nenhum registro demonstrativo localStorage é fonte da aplicação atual.
 
-Sessão: GET /auth/me e Basic Auth, provisoriamente em sessionStorage; F5 restaura/revalida, logout e 30 minutos sem uso encerram. Credencial codificada não é criptografada; o uso em produção depende de HTTPS. clínica e usuário vêm da autenticação. O frontend protege navegação e trata 401/403; isso não comprova isolamento/autorização no servidor.
+Sessão: POST /auth/login devolve JWT de 15 min (só em memória) e cookie HttpOnly `df_refresh`; F5 renova por /auth/refresh, logout revoga o cookie e 30 minutos sem uso encerram. O uso em produção depende de HTTPS. clínica e usuário vêm da autenticação. O frontend protege navegação e trata 401/403; isso não comprova isolamento/autorização no servidor.
 
 | Recurso | Operações consumidas | Observação |
 | --- | --- | --- |
@@ -1614,7 +1614,7 @@ Base padrão relativa: /dentalflow-api/v1; proxy Vite para backend local. VITE_A
 | RF-43 | Cadastro de usuários | Parcial | DF-TL15 | US-DF43 | Somente criação de acesso por dentista via POST /user. Não há listar/editar/bloquear usuários. |
 | RF-44 | Perfis de acesso | Parcial | DF-TL15 | US-DF44 | Perfis atuais DENTISTA e RECEPCIONISTA. Administrador e Financeiro não são perfis atuais. |
 | RF-46 | Controle de acesso | Condizente | DF-TL10, DF-TL03, DF-TL19, DF-TL04, DF-TL11, DF-TL12, DF-TL13, DF-TL14, DF-TL07, DF-TL16, DF-TL17, DF-TL18, DF-TL15, DF-TL20, DF-TL21, DF-TL22, DF-TL23, DF-TL06, DF-TL24, DF-TL25, DF-TL26 | US-DF46 | RequireAuth/RequireDentist protegem rotas; menus por perfil; cliente trata 401/403. Autorização de dados é responsabilidade da API. |
-| RF-48 | Login | Condizente | DF-TL01 | US-DF48 | Login HTTP Basic em GET /auth/me; sessão sessionStorage; saída e inatividade. Não utiliza JWT. |
+| RF-48 | Login | Condizente | DF-TL01 | US-DF48 | Login JWT em POST /auth/login; renovação por cookie HttpOnly; bloqueio após 5 erros (429); saída e inatividade. |
 | RF-51 | Histórico | Parcial | DF-TL24 | US-DF51 | Histórico disponível apenas nas movimentações de material. Não há histórico genérico de alterações. |
 | RF-52 | Integração entre módulos | Parcial | DF-TL19, DF-TL23 | US-DF52 | IDs e referências relacionam agenda/pacientes/dentistas/procedimentos/mapa; orçamento e integrações financeiras antigas não existem no frontend atual. |
 | RF-53 | Acompanhamento do dia | Condizente | DF-TL10 | US-DF53 | Hoje é a entrada autenticada: consultas por período do dia, próximo paciente, pendências e detalhe. |
@@ -1624,7 +1624,7 @@ Base padrão relativa: /dentalflow-api/v1; proxy Vite para backend local. VITE_A
 | RF-57 | Mapa clínico diário | Condizente | DF-TL21, DF-TL22, DF-TL23 | US-DF57 | Um mapa por dentista/data; sugere consultas exceto canceladas/faltas; visitas, vales, despesas, descontos e produção; estimativa local, totais oficiais da API. |
 | RF-58 | Conferência e fechamento do mapa | Condizente | DF-TL22, DF-TL23 | US-DF58 | Fechar habilita se todos os atendimentos e vales estão conferidos. FECHADO remove ações de edição/reabertura. Fechamento confirmado usa PATCH. |
 | RF-59 | Painel mensal | Condizente | DF-TL20 | US-DF59 | Painel lê /dashboard com ano/mês/dentista: entradas, saídas, saldo, pacientes, funil, evolução diária, produção e alertas. |
-| RF-60 | Sessão e inatividade | Condizente | DF-TL01 | US-DF60 | Credencial Basic em sessionStorage; F5 restaura e revalida; 30 min sem atividade encerra; logout limpa. Base64 não é criptografia. |
+| RF-60 | Sessão e inatividade | Condizente | DF-TL01 | US-DF60 | Token só em memória; F5 renova pelo cookie; 30 min sem atividade encerra; logout revoga o cookie na API. |
 | RF-61 | Endereço por CEP | Condizente | DF-TL12, DF-TL14 | US-DF61 | CEP com oito dígitos usa ViaCEP separado do cliente autenticado; falha permite edição manual; não envia credenciais à consulta externa. |
 | RF-62 | Paginação e retorno | Condizente | DF-TL04, DF-TL07, DF-TL17, DF-TL06 | US-DF62 | Paginação no cliente, não na API; página em ?pagina= e volta preservada. Pacientes 20; catálogos/estoque/histórico conforme usePagination. |
 | RF-63 | Contato com paciente | Condizente | DF-TL10, DF-TL03, DF-TL04, DF-TL11 | US-DF63 | WhatsApp abre wa.me e Ligar usa tel: com número disponível. Sem envio automático, fila, comprovação de entrega ou confirmação automática. |
@@ -1682,7 +1682,7 @@ As USs são derivadas da implementação: Como [perfil indicado], quero [nome do
 | RF-45 | Ativação/inativação de usuários | Ausente | Nenhuma tela ou ação de ativar/inativar usuário; criação envia active=true. |
 | RF-46 | Controle de acesso | Condizente | RequireAuth/RequireDentist protegem rotas; menus por perfil; cliente trata 401/403. Autorização de dados é responsabilidade da API. |
 | RF-47 | Auditoria | Ausente | Sem tela de auditoria ou consulta a trilha de mudanças. |
-| RF-48 | Login | Condizente | Login HTTP Basic em GET /auth/me; sessão sessionStorage; saída e inatividade. Não utiliza JWT. |
+| RF-48 | Login | Condizente | Login JWT em POST /auth/login; renovação por cookie HttpOnly; saída e inatividade. |
 | RF-49 | Recuperação de acesso | Ausente | Somente orientação estática para falar com responsável. Não há recuperação automática de senha na API/tela. |
 | RF-50 | Busca global | Ausente | Não há busca global; buscas são específicas de pacientes, catálogos e estoque. |
 | RF-51 | Histórico | Parcial | Histórico disponível apenas nas movimentações de material. Não há histórico genérico de alterações. |
@@ -1698,7 +1698,7 @@ As USs são derivadas da implementação: Como [perfil indicado], quero [nome do
 | RNF-DF04 | Tokens | Cores semânticas de tokens.css; medidas literais documentadas como derivadas. | Código atual | Nomes iguais aos usados no frontend; não substituir por paleta antiga do logo. | Todas | Parcial |
 | RNF-DF05 | Frontend | React 19.3, Vite 8.3.2, JavaScript/JSX, CSS Modules, axios, MVVM. | package.json e AGENTS.md | Lint, testes unitários e build executados nesta revisão. | Frontend | Inspecionado e testado |
 | RNF-DF06 | Backend | Java + Spring Boot; consumo REST pelo frontend. | Decisão do usuário e cliente API atual | Sem afirmar versões/garantias do servidor que não foram auditadas. | API | Dependência externa |
-| RNF-DF07 | Sessão e autorização | Basic Auth provisório, sessionStorage e 30 min sem uso; clínica em /auth/me. | session.js; app_provider.jsx; http_client.js | 401 retorna a Entrar; 403 sem acesso; não gravar em localStorage. | Protegidas | Inspecionado |
+| RNF-DF07 | Sessão e autorização | JWT em memória, cookie HttpOnly de renovação e 30 min sem uso; clínica no token e em /auth/me. | session.js; app_provider.jsx; http_client.js | 401 retorna a Entrar; 403 sem acesso; não gravar em localStorage. | Protegidas | Inspecionado |
 | RNF-DF08 | Falhas de integração | Normalizar rede/401/403/404/5xx e permitir nova tentativa. Timeout 20 s. | http_client.js; use_query.js | Preservar formulário ao falhar; feedback e ações reais; ViaCEP separado. | Todas | Inspecionado |
 
 ### Validação desta revisão

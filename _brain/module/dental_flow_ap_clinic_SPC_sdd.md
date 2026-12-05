@@ -13,4 +13,4 @@ Estado atual: API integrada; perfis DENTISTA/RECEPCIONISTA; Hoje, Agenda, Pacien
 
 Verificação: `npm run check` aprovado, com 32 testes unitários; `npm run test:e2e`: 60 aprovados, 12 ignorados, nenhuma falha, Edge desktop/mobile com API simulada. API real, leitor de tela, dispositivo físico e publicação não executados nesta entrega. Bundle 658,52 kB mantém o aviso de tamanho. Inspeção estrutural e visual da planilha e referências cruzadas dos dois artefatos.
 
-Limites: Basic Auth provisório em sessionStorage; conflito de agenda é aviso; pendências de toque/contraste; sem garantia de regra do backend apenas a partir do frontend. A SDD registra divergência entre textos de mapa aberto/fechado e inclusão no painel. Consultar as lacunas antes de alterar código.
+Limites: sessão JWT (token em memória, cookie HttpOnly de renovação); conflito de agenda é aviso; pendências de toque/contraste; sem garantia de regra do backend apenas a partir do frontend. A SDD registra divergência entre textos de mapa aberto/fechado e inclusão no painel. Consultar as lacunas antes de alterar código.
