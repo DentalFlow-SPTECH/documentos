@@ -1,10 +1,14 @@
 ---
 kind: task
-status: implemented_pending_runtime_validation
+status: validated
 ---
-# Tarefa atual — Publicação de containers
+# Tarefa atual — Revisão do Dental Flow
 
-Implementação em 12/11/2026: pipelines independentes de frontend/backend, imagens públicas no Docker Hub e infra executável com `docker compose up`. [Fonte e evidências](../../1_SPC/e_operation/dental_flow_cd_infrastructure_SPC_container_delivery.md). Publicação e validação integrada pendentes.
+Em 08/12/2026, frontend `bb8ca62` e backend `0359c16` integraram a barra lateral verde-petróleo, permissões individuais, avisos e filtros de coluna. A demonstração validada usa `http://127.0.0.1:5183/` e um banco fictício separado. As seis branches antigas de frontend, documentação e infra já integradas à `main` foram removidas do remoto. [Plano, verificações e pendências](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md).
+
+## Histórico — Publicação de containers
+
+Em 12/11/2026, a entrega incluiu pipelines independentes de frontend e backend, imagens no Docker Hub e infra executável com `docker compose up`. [Fonte e evidências](../../1_SPC/e_operation/dental_flow_cd_infrastructure_SPC_container_delivery.md).
 
 ## Histórico — Entrega SDD
 
@@ -16,7 +20,7 @@ O registro abaixo corresponde à demonstração antiga; rotas, armazenamento e e
 
 Solicitação de 08/10/2026 implementada nas cinco entregas: listas compactas, formulários e Agenda; clínicas; finalização de consulta; relatório diário; relatório mensal e glosas. O usuário aprovou as telas e adotou os caminhos recomendados (“gostei siga todos os caminhos recomendados e faça a implementação”). [Entrega, decisões, evidência e limites](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_frontend_clinic_reports.md).
 
-Estado: commit e push autorizados pelo usuário em 08/10/2026 e integrados em `main` por fast-forward em 08/10/2026, também com autorização. Frontend: `main` em `7195584`. Documentação: `main` em `acfcb0f` na integração; alterações posteriores constam no Git. Os branches `feat/clinicas-finalizacao-relatorios` e `docs/clinicas-finalizacao-relatorios` continuam no remoto, nos mesmos commits. Publicação em Pages não autorizada nem acionada.
+Os commits `7195584` no frontend e `acfcb0f` na documentação entraram na `main` por fast-forward em 08/10/2026. As branches que originaram esses commits foram removidas na limpeza de 08/12/2026.
 
 Verificação em 08/10/2026: lint, 20 unitários, build normal e build Pages aprovados. E2E no servidor de desenvolvimento: 275 aprovados, 3 skips previstos e nenhuma falha (13,8 min). E2E na prévia `/frontend/`: 275 aprovados, 3 skips previstos e nenhuma falha (10,5 min).
 
@@ -24,7 +28,7 @@ Contrato preservado: `dental_flow_demo_v1`, versão 1, IDs e relações; campos 
 
 Dependências abertas, para decisão do usuário:
 
-- Eventual publicação em Pages e remoção dos branches já integrados, se desejada.
+- Eventual publicação em Pages.
 - Controle de acesso das visões de doutor e dona (hoje telas locais) e demais itens que dependem de backend.
 - Cadastro do catálogo de procedimentos e escolha do odontograma, ainda em [proposta](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_frontend_odontogram_procedures.md); editor de orçamentos mantém o seletor atual.
 - Reabertura de relatório validado ou de consulta finalizada, catálogo de convênios, regras das operadoras, repasses e estoque por clínica.
