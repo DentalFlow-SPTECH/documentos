@@ -218,4 +218,8 @@ A relação com o Resultado real depende da conciliação com os valores lançad
 | Leitor de tela | Orca no Chromium em ambiente virtual anunciou o link do Painel, o filtro, uma opção de atendimento e o estado inválido do campo Convênio. A descrição da mensagem de erro apareceu na árvore de acessibilidade. O aceite com pessoas da clínica permanece pendente. |
 | VLibras | O widget oficial abriu na tela de Convênios. A seleção de uma orientação pública retornou HTTP 500 do serviço de tradução (`Translation Core Unavailable`). |
 
+Os avisos do kit referem-se à densidade da primeira dobra do Painel, aos controles da barra lateral, à posição inicial do foco após a navegação e às cores do gráfico de pagamentos. A troca de rota leva o foco ao título. A lista de pagamentos identifica cada cor com nome, valor e percentual.
+
 A demonstração de outubro, em `http://127.0.0.1:5183/`, tem R$ 2.380,00 de cobranças com comprovantes pendentes e uma cobrança desse grupo ainda sem valor informado, R$ 840,00 de glosas em aberto e R$ 80,00 de perda confirmada. Os valores são dos registros fictícios do MySQL de demonstração.
+
+A `main` recebeu o backend `a4cfbc6` e o frontend `e20d1f3`. O GitHub concluiu os testes e publicou as duas imagens no Docker Hub para AMD64 e ARM64. No CI do frontend, os quatro fluxos com API real passaram e a cobertura unitária foi de 65,88%. [Pipeline do backend](https://github.com/DentalFlow-SPTECH/backend/actions/runs/48183257933) · [Pipeline do frontend](https://github.com/DentalFlow-SPTECH/frontend/actions/runs/48184984103)
