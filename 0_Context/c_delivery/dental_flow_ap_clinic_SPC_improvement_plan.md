@@ -189,3 +189,33 @@ Na aferição desta fase, os testes unitários isolados cobriram 15,82% das linh
 5. **Ambiente para teste.** A revisão foi executada em `http://127.0.0.1:5183/` com nginx, API e MySQL de demonstração em um projeto Docker separado. As capturas do Painel de outubro mostram R$ 40.750,00 de faturamento e R$ 26.445,50 de resultado real com a sidebar aprovada.
 
 O aceite com pessoas e leitor de tela continua aberto. O widget oficial do VLibras abriu no quadro isolado e a seleção de uma orientação gerou uma requisição ao serviço de tradução. O serviço respondeu HTTP 500 (`Translation Core Unavailable`) no reteste desta revisão. A demonstração usa HTTP local. HTTPS, HSTS e credenciais de produção dependem do ambiente de implantação.
+
+### Revisão do Painel — cobranças de convênio
+
+Prévia aprovada em 08/12/2026. O bloco de convênios fica acima da evolução mensal e abre as cobranças prioritárias. A cobrança é registrada pelo atendimento de convênio de um mapa fechado e tem valor próprio. [Fluxo histórico](dental_flow_ap_clinic_SPC_frontend_clinic_reports.md)
+
+| Indicador | Regra |
+| --- | --- |
+| Comprovantes pendentes | Valor previsto das cobranças do período que aguardam os documentos necessários para o envio. |
+| Glosas em aberto | Saldo recusado pela operadora em cobranças com tratativa pendente. Em glosa parcial, conta apenas a parte recusada. |
+| Perda confirmada | Saldo glosado em cobranças encerradas sem recuperação daquele valor. |
+
+A fila mostra procedimento, convênio, valor e situação. O detalhe apresenta guia, prazo, motivo, comprovantes pendentes, valor glosado, valor recuperado e histórico das ações. Uma cobrança em recurso permanece na glosa em aberto até a recuperação ou o encerramento. Valores desconhecidos são identificados e ficam fora da soma. [Envio de documentos e recurso de glosa no padrão TISS](https://www.gov.br/ans/pt-br/assuntos/prestadores/padrao-para-troca-de-informacao-de-saude-suplementar-2013-tiss/padrao-tiss_componente-organizacional_202611.pdf#page=19)
+
+1. **Registro.** O Flyway V7 cria a cobrança por atendimento e o histórico. Para registrar o envio é necessário informar a guia, o valor e resolver as pendências de comprovantes. O sistema acompanha ações realizadas junto à operadora.
+2. **Fila.** Gestão → Convênios permite alterar o mês do atendimento, filtrar as colunas e abrir a ficha. O detalhe reúne preparação, retorno, recurso, recuperação e encerramento. A matriz de acessos separa consulta, registro e atualização por pessoa.
+3. **Painel.** O resumo usa os registros da clínica, o mês do atendimento e o filtro de dentista da tela. Em glosa parcial, entra apenas a parcela recusada. A recuperação diminui o saldo e o encerramento transfere o saldo restante para perda confirmada.
+
+A relação com o Resultado real depende da conciliação com os valores lançados no Mapa do dia. [Painel](../../_brain/module/dental_flow_ap_clinic_SPC_dashboard.md) · [Convênios](../../_brain/module/dental_flow_ap_clinic_SPC_report.md)
+
+| Verificação | Resultado |
+| --- | --- |
+| `mvn -B -ntp -o verify` | 132 testes aprovados, com 14 integrações em MySQL 8.4. JaCoCo com 93,79% das linhas e 81,81% dos ramos. |
+| `npm run check` e `npm run build:pages` | Lint, 69 testes unitários e os dois builds aprovados. |
+| `npm run coverage` e `npm run coverage:unit` | 99 cenários com API simulada aprovados, 17 pulos previstos. Cobertura de linhas de 87,34% na execução combinada e 65,87% na unitária. |
+| Playwright com `E2E_REAL_API=1` | Os quatro cenários passaram na demonstração com nginx, API e MySQL. A ficha manteve o histórico após recarregar. Dos R$ 150,00 glosados, a recuperação de R$ 70,00 deixou R$ 80,00 de perda confirmada após o encerramento. |
+| Kit, axe e teclado | Zero falhas do kit nas quatro telas avaliadas. O Painel, a fila, o detalhe e o formulário passaram no axe em 320 px com texto em 200%, sem rolagem horizontal da página. A fila abre por teclado e devolve o foco ao botão quando o filtro fecha. |
+| Leitor de tela | Orca no Chromium em ambiente virtual anunciou o link do Painel, o filtro, uma opção de atendimento e o estado inválido do campo Convênio. A descrição da mensagem de erro apareceu na árvore de acessibilidade. O aceite com pessoas da clínica permanece pendente. |
+| VLibras | O widget oficial abriu na tela de Convênios. A seleção de uma orientação pública retornou HTTP 500 do serviço de tradução (`Translation Core Unavailable`). |
+
+A demonstração de outubro, em `http://127.0.0.1:5183/`, tem R$ 2.380,00 de cobranças com comprovantes pendentes e uma cobrança desse grupo ainda sem valor informado, R$ 840,00 de glosas em aberto e R$ 80,00 de perda confirmada. Os valores são dos registros fictícios do MySQL de demonstração.

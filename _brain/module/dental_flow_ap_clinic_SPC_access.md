@@ -14,6 +14,8 @@ A opção verde-petróleo é a sidebar do tema claro. Os grupos Atendimento e Ge
 
 `GET` e `PUT /user/{id}/permissions` leem e gravam a seleção. O Flyway V6 guarda concessões e retiradas na tabela `permissao_usuario`. A API verifica as dependências entre ações, autoriza os endpoints com as permissões efetivas e devolve `permissions` no login, na renovação e em `/auth/me`. Mapa do dia requer vínculo com dentista. A gestão de acessos exige perfil Dentista.
 
+Em Convênios, a matriz separa consulta, registro e atualização. A Recepção começa com essas permissões desativadas e pode receber apenas consulta. Consultar Convênios controla a presença da fila e do bloco de cobranças no Painel para quem também pode abrir o Painel.
+
 Em Configurações da conta, o usuário pode ampliar o texto de 100% a 200%, escolher Claro, Escuro ou Alto contraste e ativar o VLibras. A API lê e grava as preferências com `GET /auth/preferences` e `PUT /auth/preferences`, pelo usuário do token. O Flyway V5 cria a tabela. O widget recebe as orientações fixas da área atual em um quadro isolado do restante da aplicação.
 
 A auditoria grava eventos de sessão e alterações nos cadastros da clínica. Os registros identificam a ação, a pessoa que a executou e o registro afetado. Dados enviados nos formulários ficam fora do evento de auditoria.
