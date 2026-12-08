@@ -4,13 +4,15 @@ module: patient
 ---
 # Pacientes
 
-Em 08/12/2026, lista, cadastro, edição e ficha usam a API da clínica autenticada. A busca local aceita nome, CPF ou telefone. A ficha tem histórico de consultas e seus procedimentos. Para Dentista, mostra pagamentos registrados nos mapas do dia.
+Em 08/12/2026, lista, cadastro, edição e ficha usam a API da clínica autenticada. A busca local aceita nome, CPF ou telefone. A ficha tem histórico de consultas e seus procedimentos. Pagamentos dos mapas do dia aparecem para quem tem a permissão de consulta financeira da ficha.
+
+A lista reúne busca geral e filtros das colunas Paciente, Celular e CPF antes da paginação. A seleção dos valores de filtro fica na memória da tela.
 
 ## Situação e dados
 
 A ficha permite inativar e reativar o paciente preservando o cadastro e as consultas marcadas. Novos agendamentos exigem paciente ativo. Registros existentes receberam situação ativa pela migração Flyway. A inativação não remove CPF, pagamentos nem vínculos.
 
-O histórico de consultas usa `GET /patient/{id}/history`. A situação usa `PATCH /patient/{id}/status?active=`. O servidor restringe leitura e escrita à clínica da sessão e só consulta valores de pagamentos para Dentista.
+O histórico de consultas usa `GET /patient/{id}/history`. A situação usa `PATCH /patient/{id}/status?active=`. O servidor restringe leitura e escrita à clínica da sessão e exige `PATIENT_PAYMENTS` para incluir os pagamentos no histórico.
 
 ## Verificação
 

@@ -6,9 +6,13 @@ module: access
 
 Na implementação de 08/12/2026, a entrada usa JWT de 15 minutos e renovação por cookie HttpOnly e SameSite=Strict. A senha fica no formulário apenas durante o uso. A API confere o vínculo do token de acesso com a sessão em cada requisição. A inatividade de 30 minutos encerra a sessão.
 
-Dentista pode listar, criar, editar, desativar e reativar usuários da própria clínica. A alteração do perfil de acesso e a desativação encerram sessões. Cada usuário pode trocar a própria senha em Configurações da conta, na seção Segurança. O navegador recebe uma nova sessão ao concluir a troca. A recuperação de senha depende do responsável pelo acesso.
+Dentista pode listar, criar, editar, desativar, reativar e ajustar as permissões dos outros usuários da própria clínica. A alteração do perfil ou das permissões e a desativação encerram sessões. Cada usuário pode trocar a própria senha em Configurações da conta, na seção Segurança. O navegador recebe uma nova sessão ao concluir a troca. A recuperação de senha depende do responsável pelo acesso.
 
 O computador tem Início fixo e grupos Atendimento e Gestão com expansão independente. É possível recolher a barra lateral para mostrar os ícones. O celular usa abas. As regras de acesso continuam aplicadas pela API.
+
+A opção verde-petróleo é a sidebar do tema claro. Os grupos Atendimento e Gestão aparecem quando a conta tem destinos permitidos. O perfil inicial da Recepção dá acesso a Agenda e Pacientes e permite consultar os catálogos usados no agendamento. Um dentista pode liberar áreas adicionais ou restringir ações na matriz individual. Em Acessos da clínica, as colunas Usuário, Perfil e Situação têm filtros antes da paginação.
+
+`GET` e `PUT /user/{id}/permissions` leem e gravam a seleção. O Flyway V6 guarda concessões e retiradas na tabela `permissao_usuario`. A API verifica as dependências entre ações, autoriza os endpoints com as permissões efetivas e devolve `permissions` no login, na renovação e em `/auth/me`. Mapa do dia requer vínculo com dentista. A gestão de acessos exige perfil Dentista.
 
 Em Configurações da conta, o usuário pode ampliar o texto de 100% a 200%, escolher Claro, Escuro ou Alto contraste e ativar o VLibras. A API lê e grava as preferências com `GET /auth/preferences` e `PUT /auth/preferences`, pelo usuário do token. O Flyway V5 cria a tabela. O widget recebe as orientações fixas da área atual em um quadro isolado do restante da aplicação.
 

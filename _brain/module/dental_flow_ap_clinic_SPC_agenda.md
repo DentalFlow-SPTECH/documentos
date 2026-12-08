@@ -12,6 +12,8 @@ Em 08/12/2026, a Agenda consulta semana, três dias ou mês em uma requisição 
 - A gravação bloqueia o dentista em transação para validar reservas concorrentes. Sobreposição retorna HTTP 409 e o formulário orienta escolher outro horário.
 - A reserva exige paciente ativo. A inativação preserva as consultas anteriores.
 - A Agenda usa grade semanal quando o espaço comporta os cartões. Em celular ou com texto ampliado, mostra uma lista por dia com horários e situações. Período, dentista e consulta selecionada ficam na URL.
+- Consulta, criação, remarcação, confirmação e baixa, cancelamento e falta têm permissões próprias. Remarcar pelo formulário preserva a situação da consulta no servidor.
+- Avisos de situação expiram automaticamente e mudanças sucessivas na mesma consulta substituem o aviso anterior.
 
 ## Código e testes
 

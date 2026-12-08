@@ -11,12 +11,12 @@ O Dental Flow é uma aplicação web acadêmica para organizar as atividades de 
 ### P-DF02 — Recepção
 
 Perfil funcional do accessLevel RECEPCIONISTA, sem pesquisa de persona.
-Opera Hoje, Agenda e Pacientes e consulta dados de Clínica, Dentistas e Procedimentos.
+O perfil padrão opera Hoje, Agenda e Pacientes. Consulta dentistas e procedimentos ao preencher um agendamento. A seleção de permissões pode ser ajustada por conta.
 Idade, familiaridade, dispositivo pessoal e dores não foram pesquisados.
 
 Implicações de design:
 
-- Acesso restrito ao perfil → exibir menu permitido e tratar tentativa de rota protegida com a tela de sem acesso.
+- Acesso por conta → exibir somente os destinos permitidos e tratar a abertura de rota protegida com a página de acesso restrito.
 - Organização das consultas → destacar próximo paciente, pendências de confirmação e situação com ícone/texto/forma.
 - Localizar cadastro → busca por nome sem acento, CPF ou telefone e volta à página anterior da lista.
 - Campos obrigatórios da API → rótulos visíveis, marcação de opcionais e mensagens junto ao campo.
@@ -24,7 +24,7 @@ Implicações de design:
 ### P-DF04 — Dentista
 
 Perfil funcional do accessLevel DENTISTA, sem pesquisa de persona.
-Inclui operações da recepção, painel, mapas, estoque, manutenção dos cadastros e criação de acesso.
+O perfil padrão inclui operações da recepção, painel, mapas, estoque e manutenção dos cadastros. O Dentista também cria acessos e ajusta as permissões de outras contas da clínica.
 Idade, dores e condições de uso não informadas permanecem em aberto.
 
 Implicações de design:
@@ -636,7 +636,7 @@ Conteúdo entre aspas é literal do código, também registrado na aba Conteúdo
 
 - **ID e nome:** DF-TL13 — Clínica.
 - **Objetivo:** Consultar os dados e acessar cadastros da clínica atual.
-- **Perfil de acesso:** DENTISTA e RECEPCIONISTA.
+- **Perfil de acesso:** DENTISTA.
 - **Rota(s):** `#/clinica`.
 - **Layout:** Cabeçalho com nome da clínica; cartão Dados da clínica; cartões de navegação Dentistas, Procedimentos e, para dentista, Criar acesso. Usar os tokens de C01 e dos componentes abaixo; a coluna segue largura-form ou largura-wide quando aplicável.
 - **Grid e responsividade:** 360: coluna única e navegação inferior; 768: FormGrid pode ter duas colunas, shell inferior; 1024: shell inferior; 1440: navegação no topo e conteúdo centralizado em largura-shell.
@@ -708,13 +708,13 @@ Conteúdo entre aspas é literal do código, também registrado na aba Conteúdo
 
 - **ID e nome:** DF-TL07 — Dentistas.
 - **Objetivo:** Consultar profissionais da clínica.
-- **Perfil de acesso:** DENTISTA e RECEPCIONISTA.
+- **Perfil de acesso:** DENTISTA.
 - **Rota(s):** `#/clinica/dentistas`.
-- **Layout:** Cabeçalho com voltar e novo (dentista); aviso somente leitura na recepção; busca se mais de seis; linhas com nome, especialidade/CRO e celular; paginação. Usar os tokens de C01 e dos componentes abaixo; a coluna segue largura-form ou largura-wide quando aplicável.
+- **Layout:** Cabeçalho com Voltar e Novo dentista, busca se houver mais de seis registros, linhas com nome, especialidade/CRO e celular, e paginação. Usar os tokens de C01 e dos componentes abaixo. A coluna segue largura-form ou largura-wide quando aplicável.
 - **Grid e responsividade:** 360: coluna única e navegação inferior; 768: FormGrid pode ter duas colunas, shell inferior; 1024: shell inferior; 1440: navegação no topo e conteúdo centralizado em largura-shell.
 - **Componentes usados:** C01, C02, C03, C06, C08, C09.
 - **Estados da tela:** Padrão: dados retornados pela API; carregando: Skeleton/busy; vazio: EmptyState/mensagem específica ou grade sem consultas; erro: ErrorState/Tentar de novo ou Alert de falha preservando edição; sem permissão: erro 403 da API quando aplicável; 401: volta a Entrar com retorno. Não inferir estado vazio ou ação ausentes na View.
-- **Interações:** Recepção consulta; dentista cria ou abre edição; busca por nome, CRO ou especialidade.
+- **Interações:** Dentista consulta, cadastra e abre a edição. A busca aceita nome, CRO ou especialidade.
 - **Ordem de foco local:** Clínica → Novo dentista se permitido → busca quando disponível → linhas editáveis se permitido → paginação. Nas telas privadas, preceder pela ligação Ir para o conteúdo, navegação e menu de conta; o skip link salta ao main.
 - **Rastreabilidade:** RF-31, RF-62, RF-46; US-DF31, US-DF62, US-DF46; RNF-DF01 a RNF-DF08 conforme camada.
 - **Fontes:** `frontend/src/feature/clinic/view/clinic_view.jsx:DentistListPage`; `frontend/src/feature/clinic/view/clinic_view.jsx:CatalogPage`; `frontend/src/feature/clinic/view_model/use_clinic_view_models.js`.
@@ -774,13 +774,13 @@ Conteúdo entre aspas é literal do código, também registrado na aba Conteúdo
 
 - **ID e nome:** DF-TL17 — Procedimentos.
 - **Objetivo:** Consultar catálogo com preço e duração.
-- **Perfil de acesso:** DENTISTA e RECEPCIONISTA.
+- **Perfil de acesso:** DENTISTA.
 - **Rota(s):** `#/clinica/procedimentos`.
-- **Layout:** Cabeçalho; busca se mais de seis; linhas com nome/duração e preço; paginação e aviso de leitura para recepção. Usar os tokens de C01 e dos componentes abaixo; a coluna segue largura-form ou largura-wide quando aplicável.
+- **Layout:** Cabeçalho, busca se houver mais de seis registros, linhas com nome, duração e preço, e paginação. Usar os tokens de C01 e dos componentes abaixo. A coluna segue largura-form ou largura-wide quando aplicável.
 - **Grid e responsividade:** 360: coluna única e navegação inferior; 768: FormGrid pode ter duas colunas, shell inferior; 1024: shell inferior; 1440: navegação no topo e conteúdo centralizado em largura-shell.
 - **Componentes usados:** C01, C02, C03, C06, C08, C09.
 - **Estados da tela:** Padrão: dados retornados pela API; carregando: Skeleton/busy; vazio: EmptyState/mensagem específica ou grade sem consultas; erro: ErrorState/Tentar de novo ou Alert de falha preservando edição; sem permissão: erro 403 da API quando aplicável; 401: volta a Entrar com retorno. Não inferir estado vazio ou ação ausentes na View.
-- **Interações:** Dentista pode cadastrar/editar; recepção consulta.
+- **Interações:** Dentista consulta, cadastra e edita procedimentos.
 - **Ordem de foco local:** Clínica → Novo procedimento se permitido → busca → linha de edição se permitido → paginação. Nas telas privadas, preceder pela ligação Ir para o conteúdo, navegação e menu de conta; o skip link salta ao main.
 - **Rastreabilidade:** RF-55, RF-62, RF-46; US-DF55, US-DF62, US-DF46; RNF-DF01 a RNF-DF08 conforme camada.
 - **Fontes:** `frontend/src/feature/clinic/view/clinic_view.jsx:ProcedureListPage`; `frontend/src/feature/clinic/view/clinic_view.jsx:CatalogPage`; `frontend/src/feature/clinic/view_model/use_clinic_view_models.js`.
@@ -1550,20 +1550,20 @@ Sessão: POST /auth/login devolve JWT de 15 min (só em memória) e cookie HttpO
 
 | Recurso | Operações consumidas | Observação |
 | --- | --- | --- |
-| Acesso | GET /auth/me; POST /user | Sem recuperação/lista/edição de usuário. |
-| Clínica | GET/PUT /clinic/:id | ID da sessão. |
-| Dentista | GET/POST /dentist; GET/PUT /dentist/:id | Cadastro por dentista; recepção consulta. |
-| Procedimento | GET/POST /procedure; GET/PUT /procedure/:id | Preço e duração opcionais. |
-| Paciente | GET/POST /patient; GET/PUT /patient/:id | Busca/paginação no cliente. |
+| Acesso | GET /auth/me; GET/POST /user; PUT /user/:id; PATCH /user/:id/status; GET/PUT /user/:id/permissions | Dentista gerencia acessos. Perfis iniciais podem receber permissões por conta. |
+| Clínica | GET/PUT /clinic/:id | Consulta e edição independentes, limitadas à clínica da sessão. |
+| Dentista | GET/POST /dentist, GET/PUT /dentist/:id | Cadastro e edição seguem as permissões da conta. A Agenda usa a consulta do catálogo. |
+| Procedimento | GET/POST /procedure, GET/PUT /procedure/:id | Preço e duração opcionais. A Recepção usa a consulta do catálogo na Agenda. |
+| Paciente | GET/POST /patient; GET/PUT /patient/:id; GET /patient/:id/history; PATCH /patient/:id/status | Busca, filtros por coluna e paginação no cliente. Pagamentos exigem permissão própria. |
 | Consulta | GET/POST /appointment; GET/PUT /appointment/:id; PATCH /appointment/:id/status?status= | PATCH sem corpo; busca por dia e dentista. |
-| Painel | GET /dashboard?year=&month=&dentistId= | Totais e KPIs fornecidos pela API. |
+| Painel | GET /dashboard/overview?year=&month=&dentistId= | Totais e indicadores da API. Detalhes das pendências dependem do acesso à área correspondente. |
 | Material | GET/POST /inventory/products; GET/PUT /inventory/products/:id | Saldo não é editado diretamente. |
 | Movimento | GET/POST /inventory/products/:id/movements | ENTRADA soma; SAIDA subtrai; AJUSTE define contagem. |
 | Equipamento | GET/POST /inventory/equipment; GET/PUT /inventory/equipment/:id | Custo por uso é retornado pela API. |
 | Mapa | GET/POST /daily-map; GET/PUT /daily-map/:id; PATCH /daily-map/:id/close | Filtro de data ou intervalo; totais oficiais da API. |
 | CEP | GET https://viacep.com.br/ws/{cep}/json/ | Fetch isolado, credentials omit; manual se falhar. |
 
-Base padrão relativa: /dentalflow-api/v1; proxy Vite para backend local. VITE_API_URL configura produção. Cliente axios tem timeout de 20 segundos e normaliza erro com code, status e message; 401/403/5xx usam mensagens próprias. Semana faz sete chamadas diárias de agenda e mês até 31. API não pagina as listas usadas aqui.
+O frontend usa a base relativa `/dentalflow-api/v1`. O Vite encaminha as requisições locais. `VITE_API_URL` configura a base para produção. O cliente axios tem timeout de 20 segundos e normaliza erros com `code`, `status` e `message`. A Agenda consulta o período em uma chamada e as listas filtráveis aplicam a paginação no cliente.
 
 ### Regras de formulário e cálculo
 
