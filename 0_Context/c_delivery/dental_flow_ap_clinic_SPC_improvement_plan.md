@@ -175,7 +175,7 @@ Na conferência da entrega, o `.gitignore` passou a ignorar apenas o relatório 
 | `npm run check` e `npm run build:pages` | Lint, 43 testes unitários e builds aprovados. |
 | `npm run coverage` | 75 cenários Playwright aprovados e 15 pulos previstos. Cobertura combinada de 86,60% das linhas, com piso de 80%. |
 | Playwright com `E2E_REAL_API=1` | Três cenários aprovados na stack Docker de validação com nginx, API e MySQL. O novo cenário altera a preferência, recarrega a tela e restaura o padrão. |
-| Acessibilidade | Axe sem violações no Início e nas Configurações avaliados. Navegação por teclado e leitura a 200% verificada, incluindo as configurações em 320 px sem rolagem horizontal. |
+| Acessibilidade | Axe sem violações no Início e nas Configurações avaliados. As duas telas passaram pelas regras do kit em quatro larguras, com avisos de composição e sobreposição do botão flutuante no Início para celular. Verificados teclado e configurações a 200% em 320 px sem rolagem horizontal. |
 | VLibras | O widget e o avatar oficiais carregaram no quadro isolado. O serviço oficial de tradução respondeu HTTP 500 durante a chamada do widget e numa consulta direta. [Documentação do widget](https://vlibras.gov.br/doc/widget/functionalities/text-translation.html) |
 
 Os testes unitários isolados cobrem 15,82% das linhas considerando todos os arquivos do frontend. O alvo isolado de 50%, o teste com leitor de tela e a avaliação com pessoas continuam pendentes. O Compose de demonstração usa HTTP e credenciais de demonstração. HTTPS, HSTS e credenciais de produção dependem do ambiente de implantação.
