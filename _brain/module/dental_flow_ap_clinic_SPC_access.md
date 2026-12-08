@@ -2,14 +2,20 @@
 kind: module
 module: access
 ---
-# Login, Cadastro e Revisão
+# Acesso e sessão
 
-Login/Cadastro são demonstrações de interface. Senhas e confirmação ficam apenas no estado transitório do formulário; não gravar no navegador, navegação, arquivos, logs ou traces. Cadastro não modifica Administração, permissões, auditoria ou snapshot.
+Na implementação de 08/12/2026, a entrada usa JWT de 15 minutos e renovação por cookie HttpOnly e SameSite=Strict. A senha fica no formulário apenas durante o uso. A API confere o vínculo do token de acesso com a sessão em cada requisição. A inatividade de 30 minutos encerra a sessão.
 
-Código no `frontend`: `src/feature/access/{model,view_model,view}` e `src/feature/review/{view_model,view}`. [View de acesso](../../../frontend/src/feature/access/view/access_view.jsx) e [ViewModel de acesso](../../../frontend/src/feature/access/view_model/use_access_view_model.js) separados. Revisão controla lentidão/falhas em memória e restauração explícita pelo ViewModel; confirmação/foco ficam na View. Resultado integrado no plano.
+Dentista pode listar, criar, editar, desativar e reativar usuários da própria clínica. A alteração do perfil de acesso e a desativação encerram sessões. Cada usuário pode trocar a própria senha em Configurações da conta, na seção Segurança. O navegador recebe uma nova sessão ao concluir a troca. A recuperação de senha depende do responsável pelo acesso.
 
-Regressões: `test/e2e/access.spec.js`, `access_zoom.spec.js`, `demo.spec.js`. Manter `trace: off` e `screenshot: off` nos testes que preenchem senha. Recursos de revisão devem devolver o foco ao fechar.
+O computador tem Início fixo e grupos Atendimento e Gestão com expansão independente. É possível recolher a barra lateral para mostrar os ícones. O celular usa abas. As regras de acesso continuam aplicadas pela API.
 
-[Plano/evidências](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_frontend_refactor.md) · [Arquitetura](../../1_SPC/b_technical/dental_flow_ap_clinic_SPC_frontend_architecture.md)
+Em Configurações da conta, o usuário pode ampliar o texto de 100% a 200%, escolher Claro, Escuro ou Alto contraste e ativar o VLibras. A API lê e grava as preferências com `GET /auth/preferences` e `PUT /auth/preferences`, pelo usuário do token. O Flyway V5 cria a tabela. O widget recebe as orientações fixas da área atual em um quadro isolado do restante da aplicação.
 
-Sessão, recuperação de conta, proteção de rotas e autenticação integrada continuam pendentes.
+A auditoria grava eventos de sessão e alterações nos cadastros da clínica. Os registros identificam a ação, a pessoa que a executou e o registro afetado. Dados enviados nos formulários ficam fora do evento de auditoria.
+
+## Código e testes
+
+`frontend/src/feature/auth/`, `frontend/src/feature/account/` e `frontend/src/feature/clinic/`. Backend em `AuthController`, `AccountPreferencesController`, `UserController` e `SecurityConfig`. As suítes `AuthServiceTest`, `SecurityEndpointsTest`, `MySqlIntegrationTest`, `access.spec.js` e `account_settings.spec.js` cobrem sessão, isolamento da conta e interface.
+
+[Plano de melhorias](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md) · [Decisões de arquitetura](../../1_SPC/b_technical/dental_flow_ap_clinic_SPC_frontend_architecture.md)

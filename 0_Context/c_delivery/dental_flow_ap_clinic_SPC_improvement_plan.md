@@ -104,6 +104,16 @@ Mudança visual pequena: mensagens de bloqueio na tela Entrar e as telas novas d
 
 Corrigir o que o verificador da fase 0 apontar: alvos de 44 px, contraste de bordas e textos de exemplo, divisão do pacote por rota e roteiro manual de teclado e leitor de tela. Toda reprovação entra em `design/correcoes.md`.
 
+### Fase 6 — Menu lateral e configurações da conta
+
+Prévias aprovadas pelo usuário em 08/12/2026. O menu do computador terá Início fixo na tela Hoje, grupos Atendimento e Gestão expansíveis individualmente e modo recolhido com ícones. As opções respeitam as permissões de Dentista e Recepcionista. A navegação por abas continua disponível no celular.
+
+- Configurações no menu da conta para ajustar o texto de 100% a 200%, escolher entre Claro, Escuro e Alto contraste e mostrar o atalho do VLibras. A tela dá retorno ao salvar, permite restaurar os padrões e mostra uma prévia da leitura.
+- Preferências gravadas por usuário autenticado e recuperadas ao entrar ou recarregar. A tela de segurança abre o fluxo existente de troca de senha.
+- VLibras em um quadro isolado para traduzir instruções da interface da tela atual. O quadro recebe conteúdo de ajuda previamente definido, sem prontuários, senhas ou informações de sessão.
+- Verificar os dois perfis, teclado, larguras desktop e mobile, reabertura da conta, persistência e restauração das preferências e acesso ao formulário de senha.
+- Depois das verificações, integrar as fases do plano à `main` de frontend, backend, documentos e infra. Remover branches e worktrees do trabalho que já estiverem integradas e diretórios temporários confirmados como sem uso.
+
 ### Fora do plano até decisão
 
 - Orçamentos, odontograma e caixa (RF-16 a RF-25, RF-40): módulo grande, precisa de decisão de escopo.
@@ -127,3 +137,45 @@ O que muda:
 - **Pagamentos:** formas de pagamento com o custo das taxas.
 - **Reativação:** pacientes para chamar de volta, com botão de WhatsApp.
 - **Saem:** a produção do laboratório, o gráfico diário e o donut de consultas.
+
+## 4. Execução em 08/12/2026
+
+- **Fases 0 a 2.** O histórico do Claude e a branch `feat/plano-melhorias` registram a instalação do kit, o diagnóstico, a autenticação JWT, a cobertura e o CI. O novo fluxo também confere no servidor se a sessão do token de acesso permanece ativa.
+- **Fase 3.** O Painel aprovado consome `GET /dashboard/overview`. O contrato mensal anterior continua disponível. A nova visão compara o mês com o anterior e com o mesmo mês do ano anterior, lê as pendências da clínica e fornece 12 meses para o gráfico e a tabela. Previsão aparece no mês corrente e usa a média registrada por dia de atendimento.
+- **Fase 4.** Prévia aprovada em 08/12/2026. Acessos da clínica têm criação, edição de perfil, desativação e reativação. A conta permite trocar a própria senha. Pacientes têm situação e histórico, com pagamentos para Dentista. A agenda lê o período em uma requisição e rejeita sobreposições no servidor.
+- **Fase 5.** Prévia aprovada em 08/12/2026. O frontend divide o JavaScript por rota, usa fontes em rem, aumenta alvos de toque e reforça bordas e foco. A Agenda se apresenta em lista quando o espaço da grade fica apertado.
+
+O estado integrado está nas fichas de [Painel](../../_brain/module/dental_flow_ap_clinic_SPC_dashboard.md), [Agenda](../../_brain/module/dental_flow_ap_clinic_SPC_agenda.md), [Pacientes](../../_brain/module/dental_flow_ap_clinic_SPC_patient.md) e [Acesso](../../_brain/module/dental_flow_ap_clinic_SPC_access.md).
+
+### Validação
+
+| Verificação | Resultado |
+| --- | --- |
+| `mvn -B -ntp -o verify` | 127 testes aprovados, incluindo 10 com MySQL 8.4 no Testcontainers. JaCoCo com 93,07% das linhas e 82,45% dos ramos. |
+| `npm run check` e `npm run build:pages` | Lint, 41 testes unitários e builds aprovados. O arquivo inicial de JavaScript saiu de cerca de 658 kB no diagnóstico para 557 kB minificados, com as telas carregadas por rota. O Vite ainda emite o aviso do limite de 500 kB. |
+| `npm run coverage` | 68 cenários Playwright aprovados, 12 pulos previstos por projeto ou pela API usada e 85,96% de cobertura de linhas na repetição após a correção dos scripts. |
+| Playwright com `E2E_REAL_API=1` | Dois cenários aprovados no desktop com MySQL temporário e dados fictícios. Cadastro, agendamento, baixa, fechamento do mapa e leitura do Painel da dentista. |
+| Verificador do kit com axe | 19 telas abertas em 1440 × 900, 768 × 1024, 375 × 812 e 320 × 256, sem falhas na última medição de cada tela. Checagens adicionais confirmaram navegação por Tab, tabela por teclado, cores forçadas e fonte em 200% na Agenda e no Estoque. |
+
+O Painel de outubro exibiu R$ 40.750,00 de faturamento e R$ 26.445,50 de resultado real, após descontar R$ 4.584,50 de material. A API retornou HTTP 409 quando duas reservas tentaram ocupar o mesmo horário. O teste de sessão confirmou que o token anterior à troca de senha é recusado.
+
+O kit sinalizou avisos de composição, caminhos de volta e marcadores coloridos no gráfico de pagamentos. Os nomes das formas de pagamento, valores e percentuais também aparecem em texto.
+
+Na conferência da entrega, o `.gitignore` passou a ignorar apenas o relatório `coverage/` da raiz do frontend. Os dois scripts em `test/coverage/` agora aparecem para inclusão no Git. O comando de cobertura chama o Playwright pelo Node, com os mesmos argumentos no Windows e no Linux.
+
+### Execução da Fase 6
+
+- O menu lateral foi integrado às rotas existentes. Início leva a Hoje, o grupo Atendimento contém Agenda e Pacientes e o grupo Gestão usa os destinos permitidos pelo perfil. Os grupos também funcionam no modo em ícones. No celular, as abas continuam sendo o ponto de entrada.
+- Configurações da conta ficam no menu do perfil. A tela aplica e grava o tamanho do texto, o tema e o atalho do VLibras. Restaurar padrão recupera 100%, Claro e VLibras desativado. Segurança abre o formulário existente de troca de senha.
+- A API grava as preferências por usuário do JWT em `preferencia_usuario`, criada pelo Flyway V5. O limite de entrada foi alinhado ao plano, com cinco falhas por login ou IP e bloqueio de 15 minutos.
+
+| Verificação | Resultado |
+| --- | --- |
+| `mvn -B -ntp -o verify` | 128 testes aprovados, com 11 de integração em MySQL 8.4 e os limites do JaCoCo atendidos. A integração verificou preferências padrão, validação de entrada, persistência e isolamento por conta. |
+| `npm run check` e `npm run build:pages` | Lint, 43 testes unitários e builds aprovados. |
+| `npm run coverage` | 75 cenários Playwright aprovados e 15 pulos previstos. Cobertura combinada de 86,60% das linhas, com piso de 80%. |
+| Playwright com `E2E_REAL_API=1` | Três cenários aprovados na stack Docker de validação com nginx, API e MySQL. O novo cenário altera a preferência, recarrega a tela e restaura o padrão. |
+| Acessibilidade | Axe sem violações no Início e nas Configurações avaliados. Navegação por teclado e leitura a 200% verificada, incluindo as configurações em 320 px sem rolagem horizontal. |
+| VLibras | O widget e o avatar oficiais carregaram no quadro isolado. O serviço oficial de tradução respondeu HTTP 500 durante a chamada do widget e numa consulta direta. [Documentação do widget](https://vlibras.gov.br/doc/widget/functionalities/text-translation.html) |
+
+Os testes unitários isolados cobrem 15,82% das linhas considerando todos os arquivos do frontend. O alvo isolado de 50%, o teste com leitor de tela e a avaliação com pessoas continuam pendentes. O Compose de demonstração usa HTTP e credenciais de demonstração. HTTPS, HSTS e credenciais de produção dependem do ambiente de implantação.
