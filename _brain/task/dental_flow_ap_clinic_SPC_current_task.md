@@ -8,6 +8,10 @@ Em 09/12/2026, a Fase 7 integrou o executável, o login em cartão central e o t
 
 A execução técnica aprovou 22 cenários da UAT. O VLibras ficou bloqueado na contraprova registrada, e o aceite da equipe da clínica segue pendente. [Planilha de testes](../../1_SPC/d_quality/dental_flow_ap_clinic_SPC_uat.xlsx) · [Resultados e capturas](../../1_SPC/d_quality/evidencias_uat/resultado.md)
 
+## Painel, Financeiro e vídeo — 09/12/2026
+
+O Painel foi dividido entre a faixa Para resolver do Início, o Painel (atendimentos, pacientes, equipe e mapa de calor) e o Financeiro (extrato e tendência). Também há um vídeo de cerca de 36 s, gravado pelo teste automatizado, com o fluxo principal: cadastro, agendamento e atendimento concluído. As prévias de Suporte e de Cópias de segurança do admin aguardam aprovação. [Registro](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#6-painel-financeiro-e-vídeo-do-fluxo-principal--09122026)
+
 ## Histórico — Revisão de 08/12/2026
 
 Em 08/12/2026, frontend `bb8ca62` e backend `0359c16` integraram a barra lateral verde-petróleo, permissões individuais, avisos e filtros de coluna. A demonstração validada usa `http://127.0.0.1:5183/` e um banco fictício separado. As seis branches antigas de frontend, documentação e infra já integradas à `main` foram removidas do remoto. [Plano, verificações e pendências](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md).

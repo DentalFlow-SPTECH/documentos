@@ -368,3 +368,63 @@ A restauração no Compose isolado confirmou a integridade da cópia, a preserva
 | VLibras | Continua bloqueado pelo serviço do governo: o reteste das 15:07 recebeu HTTP 500 até para "Bom dia". O relato #14 segue sem resposta. |
 | Aceite da equipe da clínica | Depende da equipe. A planilha UAT ganhou as colunas amarelas J e K para o resultado e o comentário de cada cenário. |
 | Implantação | Adiada por decisão do responsável. |
+
+## 6. Painel, Financeiro e vídeo do fluxo principal — 09/12/2026
+
+### Painel dividido em duas telas
+
+O usuário achou o Painel carregado demais e aprovou a opção A das prévias. [Prévias e capturas finais](previas_painel/)
+
+- **Início.** A faixa **Para resolver** reúne o que pede ação hoje: materiais para repor, mapas por fechar, cobranças de convênio, pacientes para retorno e falha da cópia de segurança. Cada item respeita as permissões da conta e não aparece em "Todas as clínicas". No celular, a faixa se recolhe.
+- **Painel** (atendimentos, pacientes e equipe). Mostra uma frase com o mês e três números comparados ao mês anterior: atendimentos, pacientes novos e faltas ou desmarcações. Também tem atendimentos por dentista, um mapa de calor de dia da semana × horário com os atendimentos concluídos e os procedimentos mais feitos. A lista de retorno tem atalho para o WhatsApp.
+- **Financeiro** (nova rota `/financeiro`, mesma permissão do Painel). Mostra o extrato do mês, com recebido, taxas de cartão, despesas e vales e saldo, e a tendência dos últimos seis meses com dados, com tabela alternativa. Inclui o recebido por dentista e uma linha de convênios para quem pode consultar Convênios.
+
+O Painel só mostra dados que a API já fornece. Não há metas, satisfação nem indicadores sem fonte. O mapa de calor lê `GET /appointment` do mês. Os outros blocos usam `GET /dashboard/overview`, `GET /dashboard/recall` e `GET /insurance-claims/summary`. A API não mudou.
+
+### Vídeo do fluxo principal
+
+Para a apresentação, o teste `frontend/test/e2e/fluxo_principal.spec.js` cobre o fluxo principal com API simulada:
+
+1. A Recepção (Carla) cadastra uma paciente com CEP preenchido pelo ViaCEP simulado.
+2. A Recepção agenda a consulta e a confirma.
+3. A Dentista (Dra. Ana) inicia e conclui o atendimento.
+
+Ao fim de cada etapa, o teste confere a situação gravada.
+
+Na suíte comum, o teste leva cerca de 10 s. Com `VIDEO_DEMO=1`, ele grava em ritmo de apresentação. Uma legenda mostra a persona, o passo e a marca "Teste automatizado · Playwright", e um anel amarelo destaca o próximo clique. O vídeo fecha com a logo sobre o verde do sistema.
+
+`npm run video:fluxo` grava o teste e converte o vídeo para MP4 H.264 com o Edge. A versão entregue tem cerca de 36 s, em 1280 × 720. [Vídeo](video_fluxo_principal/fluxo_principal_teste_automatizado.mp4)
+
+### Validação
+
+| Verificação | Resultado |
+| --- | --- |
+| `npm run check` | Lint sem erros, 84 testes unitários aprovados, build aprovado |
+| `npm run coverage` | 118 testes ponta a ponta aprovados, 26 ignorados por projeto ou ambiente, 85,34% das linhas e 73,54% dos ramos |
+| Fluxo principal em paralelo | `fluxo_principal.spec.js` aprovado 8 vezes seguidas com 4 workers |
+| Telas | axe sem violações no Início, Painel e Financeiro, em 1440 px e 375 px. Sem rolagem lateral em 320 px com texto em 200% |
+
+A validação foi local, com API simulada e o Edge. Não houve teste com pessoas da clínica nas telas novas.
+
+### Administração: proposta em avaliação
+
+O usuário discutiu o que o administrador do sistema deve ter. A recomendação aceita começa por dois itens, e as prévias aguardam aprovação antes do código:
+
+- **Suporte.**
+  - A dona abre um pedido em "Preciso de ajuda". O pedido leva sozinho a tela, a versão, o navegador e o último erro.
+  - O formulário avisa para não escrever dados de pacientes.
+  - O administrador vê a fila por situação: aberto, em andamento, aguardando a clínica e resolvido. A resposta dele aparece para a clínica.
+- **Cópias de segurança.**
+  - Uma aba própria permite escolher o horário e a retenção das cópias.
+  - Toda semana, um ensaio de restauração restaura a cópia mais nova num banco separado e confere o resultado.
+  - A aba mostra o histórico e o aviso de que não há cópia fora do servidor.
+
+Prévias: [Suporte](previas_admin/previa_admin_1_suporte.png), [Preciso de ajuda](previas_admin/previa_admin_2_preciso_de_ajuda.png), [Preciso de ajuda no celular](previas_admin/previa_admin_4_preciso_de_ajuda_celular.png) e [Cópias de segurança](previas_admin/previa_admin_3_copias_de_seguranca.png).
+
+Ficam para depois:
+
+- saúde de filas e integrações;
+- manutenção agendada;
+- logs completos.
+
+O sistema ainda não tem filas nem integrações externas além do ViaCEP e do VLibras. Hoje, os erros recentes e as métricas por rota já cobrem o diagnóstico.
