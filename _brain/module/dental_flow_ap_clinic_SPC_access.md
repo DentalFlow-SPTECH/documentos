@@ -10,6 +10,8 @@ Dentista pode listar, criar, editar, desativar, reativar e ajustar as permissõe
 
 O computador tem Início fixo e grupos Atendimento e Gestão com expansão independente. É possível recolher a barra lateral para mostrar os ícones. O celular usa abas. As regras de acesso continuam aplicadas pela API.
 
+Os painéis da Agenda, de Convênios e do menu Mais devolvem o foco ao acionador ao fechar com Esc. Navegar para outra tela leva o foco ao título. Alterar os parâmetros da tela, como a consulta selecionada, preserva o foco do controle em uso.
+
 A opção verde-petróleo é a sidebar do tema claro. Os grupos Atendimento e Gestão aparecem quando a conta tem destinos permitidos. O perfil inicial da Recepção dá acesso a Agenda e Pacientes e permite consultar os catálogos usados no agendamento. Um dentista pode liberar áreas adicionais ou restringir ações na matriz individual. Em Acessos da clínica, as colunas Usuário, Perfil e Situação têm filtros antes da paginação.
 
 `GET` e `PUT /user/{id}/permissions` leem e gravam a seleção. O Flyway V6 guarda concessões e retiradas na tabela `permissao_usuario`. A API verifica as dependências entre ações, autoriza os endpoints com as permissões efetivas e devolve `permissions` no login, na renovação e em `/auth/me`. Mapa do dia requer vínculo com dentista. A gestão de acessos exige perfil Dentista.
