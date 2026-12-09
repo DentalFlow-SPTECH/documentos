@@ -4,6 +4,10 @@ module: admin
 ---
 # Administração
 
+A Fase 7 adicionou o perfil técnico `ADMIN`, provisionado pela equipe de operação. O menu administrativo mostra saúde, métricas por rota, erros recentes, cópias, auditoria e sessões. A API separa o painel técnico dos dados operacionais das clínicas. A proprietária recebe no Painel o aviso quando faltar a cópia do dia anterior. [Plano da Fase 7](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#76-administração-do-sistema).
+
+## Demonstração histórica de outubro
+
 Estado em 08/10/2026, após a [entrega de listas compactas, clínicas, finalização e relatórios](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_frontend_clinic_reports.md).
 
 A tela tem as abas Usuários, Clínicas (`aba=clinicas`) e Auditoria (`aba=auditoria`). Usuários em lista compacta, seis por página.

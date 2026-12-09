@@ -4,7 +4,9 @@ status: validated
 ---
 # Tarefa atual — Revisão do Dental Flow
 
-Em 09/12/2026 começou a Fase 7 do plano: executável único na infra (porta 5180, dados da apresentação e restauração), login em cartão central com fundo à deriva, tamanho do texto limitado a 150% e prévias de várias clínicas, área do dentista e administração, que aguardam aprovação. [Planejamento, decisões e evidências](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#5-fase-7--planejamento-de-09122026).
+Em 09/12/2026, a Fase 7 integrou o executável, o login em cartão central e o texto até 150%. Após a aprovação das prévias, a equipe implementou a área do dentista, os vínculos entre clínicas e a administração técnica com cópias em Compose. [Planejamento, decisões e evidências](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#5-fase-7--planejamento-de-09122026).
+
+A execução técnica aprovou 22 cenários da UAT. O VLibras ficou bloqueado na contraprova registrada, e o aceite da equipe da clínica segue pendente. [Planilha de testes](../../1_SPC/d_quality/dental_flow_ap_clinic_SPC_uat.xlsx) · [Resultados e capturas](../../1_SPC/d_quality/evidencias_uat/resultado.md)
 
 ## Histórico — Revisão de 08/12/2026
 

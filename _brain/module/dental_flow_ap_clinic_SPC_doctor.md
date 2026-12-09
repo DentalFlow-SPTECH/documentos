@@ -4,6 +4,10 @@ module: doctor
 ---
 # Doutores
 
+Em 09/12/2026, a Fase 7 integrou a área do dentista à API. A agenda semanal mostra consultas, horários livres e bloqueios. As abas Horários e Desempenho exibem, conforme permissões, a jornada e os indicadores de seis meses. A API aplica a jornada e os bloqueios ao criar ou remarcar uma consulta. O CRO é único dentro da clínica. [Plano da Fase 7](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#75-área-do-dentista).
+
+## Demonstração histórica de outubro
+
 Estado em 08/10/2026, após a [entrega de listas compactas, clínicas, finalização e relatórios](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_frontend_clinic_reports.md): lista compacta com oito doutores por página; consultas e orçamentos vinculados em páginas de seis. O doutor pode atender em qualquer clínica cadastrada, sem vínculo fixo, e o conflito de horário vale entre clínicas. Relatório diário e produção por doutor ficam em [Relatórios](dental_flow_ap_clinic_SPC_report.md).
 
 Continuação de 08/10/2026: situações de consultas vinculadas usam as mesmas cores/textos da Agenda e Painel. A seleção de doutor nos formulários e filtro da Agenda usa a busca compartilhada por nome/CRO/especialidade, com identificadores e escolha por ID. [Entrega e evidências](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_frontend_record_selection.md).

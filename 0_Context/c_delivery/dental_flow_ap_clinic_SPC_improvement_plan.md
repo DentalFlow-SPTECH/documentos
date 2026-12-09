@@ -266,9 +266,9 @@ Pedidos aprovados nesta data. Cada tela nova passa por prévia em imagem antes d
 | 7.1 Executável | Um script por sistema, porta fixa 5180, dados da apresentação e restauração | Concluído (infra `fffc7bf`, `9ae1660`) |
 | 7.2 Login | Cartão central, campos de 60 px e fundo com objetos claros à deriva | Concluído (frontend) |
 | 7.3 Tamanho do texto | Opções 100%, 125% e 150%; correção do menu lateral em 150% | Concluído (frontend e backend) |
-| 7.4 Várias clínicas | Dados separados por clínica e visão "Todas" para a dona | Prévia para aprovação |
-| 7.5 Área do dentista | Agenda própria, horário de trabalho e bloqueios, desempenho | Prévia para aprovação |
-| 7.6 Administração | Perfil técnico separado; a dona só recebe aviso de falha no backup | Prévia para aprovação |
+| 7.4 Várias clínicas | Dados separados por clínica e visão “Todas” para a proprietária | Implementado e validado |
+| 7.5 Área do dentista | Agenda própria, jornada, bloqueios e desempenho | Implementado e validado |
+| 7.6 Administração | Perfil técnico separado e aviso de falha de backup no Painel da proprietária | Implementado e validado |
 
 ### 7.1 Executável e dados da apresentação
 
@@ -337,3 +337,22 @@ A dona recebe apenas um aviso nas pendências do Painel quando a cópia de segur
 1. 7.2 e 7.3, já aprovados.
 2. Prévias de 7.4, 7.5 e 7.6 para aprovação.
 3. Backend e frontend de 7.5, depois 7.4 e por fim 7.6, cada um com migração Flyway, testes unitários e de integração com MySQL, E2E com a API real, verificação do kit e publicação na `main`.
+
+### Regras aplicadas na implementação
+
+- **Área do dentista.** V9 grava os intervalos da semana e os bloqueios por profissional. Sem jornada cadastrada, a agenda continua aberta nos dias livres. O sistema recusa novos horários dentro de bloqueios ou fora da jornada e informa quais consultas precisam ser remarcadas antes de trocar horários. Desempenho usa os atendimentos lançados nos mapas e compara com o mês anterior.
+- **Várias clínicas.** V10 cria os vínculos adicionais. A clínica original continua como padrão. O primeiro dentista ativo de cada clínica existente inicia como proprietário. A seleção fica na memória da aba. A API verifica o vínculo quando recebe `X-Clinic-Id`. A visão “Todas as clínicas” consolida as unidades administradas pela proprietária. Operações da agenda, dos cadastros e do estoque pedem uma unidade.
+- **Administração.** V11 permite conta `ADMIN` sem vínculo com clínica e guarda as métricas dos últimos sete dias. O serviço Compose gera a cópia diária, retém também as semanais e permite restaurar uma cópia do mesmo esquema Flyway. A restauração guarda uma cópia do estado atual, pausa as rotas clínicas durante a aplicação e encerra as sessões depois de concluir.
+
+### Validação técnica e UAT da Fase 7
+
+Em 09/12/2026, a execução técnica aprovou 22 dos 23 cenários em ambiente fictício. O cenário de tradução segue bloqueado pelo HTTP 500 registrado na contraprova do VLibras. O aceite com a equipe da clínica e a verificação com leitor de tela permanecem em aberto. [Planilha UAT](../../1_SPC/d_quality/dental_flow_ap_clinic_SPC_uat.xlsx) · [Resultados e capturas](../../1_SPC/d_quality/evidencias_uat/resultado.md)
+
+| Validação | Testes aprovados | Linhas | Ramos |
+|---|---:|---:|---:|
+| Backend com JaCoCo | 140, incluindo 17 com MySQL 8.4 | 93,40% | 80,98% |
+| Frontend unitário | 74 | 58,43% | 44,18% |
+| Frontend com unitários e ponta a ponta com API simulada | 74 unitários e 107 ponta a ponta | 85,99% | 73,39% |
+| Ponta a ponta com API e MySQL | 7 | — | — |
+
+A restauração no Compose isolado confirmou a integridade da cópia, a preservação dos acentos, a cópia anterior à aplicação e a invalidação das sessões. O verificador de interface cobriu cinco telas em quatro larguras, com zero violações detectadas pelo axe. [Resultados detalhados](../../1_SPC/d_quality/evidencias_uat/resultado.md)

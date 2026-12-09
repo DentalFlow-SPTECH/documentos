@@ -18,13 +18,15 @@ A opção verde-petróleo é a sidebar do tema claro. Os grupos Atendimento e Ge
 
 Em Convênios, a matriz separa consulta, registro e atualização. A Recepção começa com essas permissões desativadas e pode receber apenas consulta. Consultar Convênios controla a presença da fila e do bloco de cobranças no Painel para quem também pode abrir o Painel.
 
-Em Configurações da conta, o usuário pode ampliar o texto de 100% a 200%, escolher Claro, Escuro ou Alto contraste e ativar o VLibras. A API lê e grava as preferências com `GET /auth/preferences` e `PUT /auth/preferences`, pelo usuário do token. O Flyway V5 cria a tabela. O widget recebe as orientações fixas da área atual em um quadro isolado do restante da aplicação.
+Em Configurações da conta, o usuário pode ampliar o texto de 100% a 150%, escolher Claro, Escuro ou Alto contraste e ativar o VLibras. A API lê e grava as preferências com `GET /auth/preferences` e `PUT /auth/preferences`, pelo usuário do token. V5 cria a tabela e V8 aplica o limite de 150%. O widget recebe as orientações fixas da área atual em um quadro isolado do restante da aplicação.
 
 O ensaio local com nginx e certificado de teste confirmou o redirecionamento para HTTPS, HSTS na borda e a rotação do cookie `Secure`, `HttpOnly` e `SameSite=Strict`. O reteste de Convênios acionou o serviço oficial de tradução do VLibras, que respondeu HTTP 500. O plano reúne os resultados e o roteiro de aceite com a clínica.
 
 No ensaio com as imagens publicadas, a sessão continuou válida depois de recriar o contêiner da API com a mesma chave JWT e o mesmo banco MySQL.
 
 A auditoria grava eventos de sessão e alterações nos cadastros da clínica. Os registros identificam a ação, a pessoa que a executou e o registro afetado. Dados enviados nos formulários ficam fora do evento de auditoria.
+
+Na Fase 7, V10 acrescenta acessos adicionais por clínica. O `X-Clinic-Id` é validado por requisição e seleciona o vínculo e o dentista da unidade. O perfil técnico `ADMIN` usa área isolada e não recebe permissões da clínica. [Plano da Fase 7](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#74-várias-clínicas).
 
 ## Código e testes
 
