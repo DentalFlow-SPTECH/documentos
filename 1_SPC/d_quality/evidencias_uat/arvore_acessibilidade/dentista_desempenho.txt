@@ -1,0 +1,42 @@
+- main:
+  - link "Agenda":
+    - /url: "#/agenda"
+  - heading "Dra. Ana Lima" [level=1]
+  - paragraph: Ortodontia · CRO-SP-12345
+  - text: Mês do desempenho
+  - combobox "Mês do desempenho":
+    - option "Ver 2025"
+    - option "janeiro de 2026"
+    - option "fevereiro de 2026"
+    - option "março de 2026"
+    - option "abril de 2026"
+    - option "maio de 2026"
+    - option "junho de 2026"
+    - option "julho de 2026"
+    - option "agosto de 2026"
+    - option "setembro de 2026"
+    - option "outubro de 2026" [selected]
+    - option "novembro de 2026"
+    - option "dezembro de 2026"
+    - option "Ver 2027"
+  - group "Área do dentista":
+    - button "Agenda"
+    - button "Horários"
+    - button "Desempenho" [pressed]
+  - text: Atendimentos
+  - strong: "7"
+  - text: 4 no mês anterior Faturamento
+  - strong: R$ 900,00
+  - text: R$ 600,00 no mês anterior Ticket médio
+  - strong: R$ 128,57
+  - text: R$ 150,00 no mês anterior Faltas e cancelamentos
+  - strong: "2"
+  - text: 1 no mês anterior
+  - heading "Faturamento por mês" [level=2]
+  - group: Ver dados mensais
+  - heading "Procedimentos mais feitos" [level=2]
+  - list:
+    - listitem: Limpeza 3
+  - paragraph:
+    - strong: "2"
+    - text: pacientes novos · 1 no mês anterior

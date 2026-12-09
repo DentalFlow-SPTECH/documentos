@@ -1,0 +1,44 @@
+- main:
+  - link "Agenda":
+    - /url: "#/agenda"
+  - heading "Dra. Ana Lima" [level=1]
+  - paragraph: Ortodontia · CRO-SP-12345
+  - group "Área do dentista":
+    - button "Agenda"
+    - button "Horários" [pressed]
+    - button "Desempenho"
+  - heading "Jornada da semana" [level=2]
+  - group "Segunda-feira":
+    - text: Segunda-feira Início 1
+    - textbox "Início 1": 08:00
+    - text: Fim 1
+    - textbox "Fim 1": 12:00
+    - button "Remover intervalo"
+    - button "Adicionar horário"
+  - group "Terça-feira":
+    - text: Terça-feira Sem atendimento
+    - button "Adicionar horário"
+  - group "Quarta-feira":
+    - text: Quarta-feira Sem atendimento
+    - button "Adicionar horário"
+  - group "Quinta-feira":
+    - text: Quinta-feira Sem atendimento
+    - button "Adicionar horário"
+  - group "Sexta-feira":
+    - text: Sexta-feira Sem atendimento
+    - button "Adicionar horário"
+  - group "Sábado":
+    - text: Sábado Sem atendimento
+    - button "Adicionar horário"
+  - group "Domingo":
+    - text: Domingo Sem atendimento
+    - button "Adicionar horário"
+  - button "Salvar jornada" [disabled]
+  - heading "Bloqueios" [level=2]
+  - list:
+    - listitem:
+      - strong: 30/10/2026 08:00 a 30/10/2026 12:00
+      - text: Curso de atualização
+      - button "Remover bloqueio"
+  - button "Novo bloqueio"
+  - paragraph: Para bloquear um período com consultas, remarque os horários exibidos no aviso ao salvar.

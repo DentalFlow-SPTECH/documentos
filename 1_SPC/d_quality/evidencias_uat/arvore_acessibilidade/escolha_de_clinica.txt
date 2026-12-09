@@ -1,0 +1,6 @@
+- main:
+  - 'button "Clínica atual: Todas as clínicas"': Todas as clínicas
+  - heading "Escolha uma clínica" [level=1]
+  - paragraph: Selecione a unidade em que você quer trabalhar.
+  - button "Clínica Centro"
+  - button "Clínica Bairro Novo"

@@ -26,6 +26,14 @@ O verificador do kit percorreu Agenda do dentista, Horários, Desempenho, Gestã
 
 O caso de tradução do VLibras segue bloqueado no registro de 09/12/2026. Numa página simples com o widget oficial, o serviço de tradução respondeu HTTP 500. [Contraprova registrada no plano](../../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#validação-das-imagens-publicadas-em-09122026) · [Relato #14](https://github.com/spbgovbr-vlibras/vlibras-web-browsers/issues/14)
 
+## Rodada complementar (UAT-24 a UAT-27)
+
+- **E11 — avisos no topo.** Capturas `../../../0_Context/c_delivery/previas_fase_7/aviso_topo_direito_computador.png` e `aviso_topo_direito_celular.png`. `npx playwright test agenda access quality layout`: 41 aprovados, 5 ignorados previstos.
+- **E12 — PWA.** `TEST_BASE_URL=http://localhost:5180/ npx playwright test pwa.spec.js`: 2 aprovados (Edge desktop e celular). `Page.getInstallabilityErrors` no Chromium 1248 com perfil persistente: lista vazia. `test/unit/service_worker.test.js`: 4 aprovados, incluindo a recusa de rotas da API, do VLibras, de outros domínios e de envios.
+- **E13 — Linux.** Clone dos três repositórios em `~/df_linux_test` no Ubuntu (WSL2, kernel 6.6, Docker 29.8.2). `DENTALFLOW_PROJETO=dentalflow-linux DB_PORT=3320 ./subir.sh --porta 5190` e depois `--restaurar-apresentacao`: pilha saudável, cópia `antes_de_restaurar_20261209_150605.sql`, logins de ana, carla e marina aceitos e Painel com R$ 3.372,00 (dezembro) e R$ 18.907,00 (novembro). `parar.sh` com o mesmo nome parou a cópia.
+- **E14 — árvore de acessibilidade.** `EVIDENCE_DIR=… npx playwright test phase7_a11y.spec.js`: 6 aprovados (três cenários em 1440 px e 375 px), sem violações do axe e sem controle sem nome. Árvores em `arvore_acessibilidade/`. Não substitui o teste com uma pessoa usando leitor de tela.
+- **E10 — VLibras.** Reteste em 09/12/2026 às 15:07: HTTP 500 (`Translation Core Unavailable`) para "Bom dia", "Casa" e "A consulta foi confirmada".
+
 ## Capturas
 
 - [Horários do dentista com bloqueio salvo](uat_dentista_horarios.png)

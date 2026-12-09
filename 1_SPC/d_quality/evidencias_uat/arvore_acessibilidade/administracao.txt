@@ -1,0 +1,60 @@
+- main:
+  - heading "Administração do sistema" [level=1]
+  - group "Administração do sistema":
+    - button "Visão geral" [pressed]
+    - button "Auditoria"
+    - button "Sessões"
+  - text: Janela das métricas
+  - combobox "Janela das métricas":
+    - option "Últimas 24 horas" [selected]
+    - option "Últimos 7 dias"
+  - button "Atualizar"
+  - text: API
+  - strong: No ar
+  - text: Versão teste · 28/10/2026 10:00 Banco de dados
+  - strong: No ar
+  - text: "Dados e índices: 7,6 MB Tempo de resposta"
+  - strong: 110 ms
+  - text: "P95: 150 ms Erros"
+  - strong: "1"
+  - text: 8,3% de 12 requisições
+  - heading "Tempo de resposta" [level=2]
+  - paragraph: "Linha contínua: média · linha tracejada: P95"
+  - group: Ver dados por período
+  - heading "Cópias de segurança" [level=2]
+  - paragraph: 7 cópias diárias e 4 semanais · 476,8 MB livres no armazenamento
+  - list:
+    - listitem:
+      - text: 28/10/2026 03:00 Diária · 4,1 MB
+      - button "Baixar cópia de 28/10/2026 03:00": Baixar
+      - button "Restaurar cópia de 28/10/2026 03:00": Restaurar
+  - heading "Desempenho por rota" [level=2]
+  - table:
+    - rowgroup:
+      - row "Rota Requisições Erros Média P95":
+        - columnheader "Rota"
+        - columnheader "Requisições"
+        - columnheader "Erros"
+        - columnheader "Média"
+        - columnheader "P95"
+    - rowgroup:
+      - 'row "GET /patient/{id} 12 1 110 ms 150 ms"':
+        - 'cell "GET /patient/{id}"'
+        - cell "12"
+        - cell "1"
+        - cell "110 ms"
+        - cell "150 ms"
+  - heading "Erros recentes" [level=2]
+  - table:
+    - rowgroup:
+      - row "Quando Rota Código Mensagem":
+        - columnheader "Quando"
+        - columnheader "Rota"
+        - columnheader "Código"
+        - columnheader "Mensagem"
+    - rowgroup:
+      - 'row "28/10/2026 09:40 GET /patient/{id} 404 Registro não encontrado"':
+        - cell "28/10/2026 09:40"
+        - 'cell "GET /patient/{id}"'
+        - cell "404"
+        - cell "Registro não encontrado"

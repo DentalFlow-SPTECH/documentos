@@ -1,0 +1,72 @@
+- main:
+  - link "Agenda":
+    - /url: "#/agenda"
+  - heading "Dra. Ana Lima" [level=1]
+  - paragraph: Ortodontia · CRO-SP-12345
+  - link "Agendar consulta":
+    - /url: "#/agenda/nova?data=2026-10-28&dentista=3"
+  - group "Área do dentista":
+    - button "Agenda" [pressed]
+    - button "Horários"
+    - button "Desempenho"
+  - heading "26 de outubro a 1 de novembro · 5 consultas" [level=2]
+  - button "Semana anterior"
+  - button "Hoje"
+  - button "Próxima semana"
+  - region "Agenda de Dra. Ana Lima":
+    - heading "Seg 26" [level=2]
+    - paragraph: Sem consultas
+    - list:
+      - listitem: 07:00–08:00 · Fora da jornada
+      - listitem: 12:00–19:00 · Fora da jornada
+    - heading "Ter 27" [level=2]
+    - paragraph: Sem consultas
+    - list:
+      - listitem: 07:00–19:00 · Fora da jornada
+    - heading "Qua 28" [level=2]
+    - list:
+      - listitem:
+        - button "08:00 às 09:00 Maria Oliveira Limpeza Concluído":
+          - text: 08:00 às 09:00
+          - strong: Maria Oliveira
+          - text: Limpeza Concluído
+      - listitem:
+        - button "09:00 às 09:30 Fernanda Alves Manutenção do aparelho Faltou":
+          - text: 09:00 às 09:30
+          - strong: Fernanda Alves
+          - text: Manutenção do aparelho Faltou
+      - listitem:
+        - button "10:00 às 10:30 Ana Clara Mendes Manutenção do aparelho Confirmado":
+          - text: 10:00 às 10:30
+          - strong: Ana Clara Mendes
+          - text: Manutenção do aparelho Confirmado
+      - listitem:
+        - button "10:30 às 11:00 Gabriel Souza Avaliação Agendado":
+          - text: 10:30 às 11:00
+          - strong: Gabriel Souza
+          - text: Avaliação Agendado
+    - list:
+      - listitem: 07:00–19:00 · Fora da jornada
+    - heading "Qui 29" [level=2]
+    - list:
+      - listitem:
+        - button "09:00 às 09:30 Maria Oliveira Manutenção do aparelho Confirmado":
+          - text: 09:00 às 09:30
+          - strong: Maria Oliveira
+          - text: Manutenção do aparelho Confirmado
+    - list:
+      - listitem: 07:00–19:00 · Fora da jornada
+    - heading "Sex 30" [level=2]
+    - paragraph: Sem consultas
+    - list:
+      - listitem: 07:00–08:00 · Fora da jornada
+      - listitem: 08:00–12:00 · undefined · Curso de atualização
+      - listitem: 12:00–19:00 · Fora da jornada
+    - heading "Sáb 31" [level=2]
+    - paragraph: Sem consultas
+    - list:
+      - listitem: 07:00–19:00 · Fora da jornada
+    - heading "Dom 1" [level=2]
+    - paragraph: Sem consultas
+    - list:
+      - listitem: 07:00–19:00 · Fora da jornada

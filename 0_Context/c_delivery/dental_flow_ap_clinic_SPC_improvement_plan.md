@@ -356,3 +356,15 @@ Em 09/12/2026, a execução técnica aprovou 22 dos 23 cenários em ambiente fic
 | Ponta a ponta com API e MySQL | 7 | — | — |
 
 A restauração no Compose isolado confirmou a integridade da cópia, a preservação dos acentos, a cópia anterior à aplicação e a invalidação das sessões. O verificador de interface cobriu cinco telas em quatro larguras, com zero violações detectadas pelo axe. [Resultados detalhados](../../1_SPC/d_quality/evidencias_uat/resultado.md)
+
+### Fechamento das pendências em 09/12/2026
+
+| Pendência | Situação |
+| --- | --- |
+| `subir.sh` em Linux real | Concluída. Ubuntu no WSL2 com Docker 29.8.2, em clone isolado (`DENTALFLOW_PROJETO=dentalflow-linux`, porta 5190): subida saudável, restauração com cópia anterior em `backups/`, os três logins aceitos e Painel com R$ 3.372,00 em dezembro e R$ 18.907,00 em novembro. A cópia de teste foi removida no fim. |
+| Avisos | Movidos para o canto superior direito, porque no rodapé cobriam Remarcar, Faltou e Cancelar. [Captura](previas_fase_7/aviso_topo_direito_computador.png) |
+| Instalação como aplicativo (PWA) | Concluída. Manifesto, ícones de 192 e 512 px (inclusive o adaptável do Android) e service worker que guarda só a tela e o código com hash. Respostas da API, dados de pacientes e a página do VLibras nunca ficam no aparelho. O Chromium não apontou erros de instalação no build servido pelo nginx. |
+| Leitor de tela nas telas novas | Verificação automatizada concluída: seis telas, em 1440 px e 375 px, sem violações do axe, com título de nível 1 e todos os controles nomeados. A árvore anunciada está em `1_SPC/d_quality/evidencias_uat/arvore_acessibilidade/`. O teste com uma pessoa usando leitor de tela continua com a equipe. |
+| VLibras | Continua bloqueado pelo serviço do governo: o reteste das 15:07 recebeu HTTP 500 até para "Bom dia". O relato #14 segue sem resposta. |
+| Aceite da equipe da clínica | Depende da equipe. A planilha UAT ganhou as colunas amarelas J e K para o resultado e o comentário de cada cenário. |
+| Implantação | Adiada por decisão do responsável. |

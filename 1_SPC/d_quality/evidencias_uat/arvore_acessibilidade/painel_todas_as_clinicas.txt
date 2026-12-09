@@ -1,0 +1,53 @@
+- main:
+  - 'button "Clínica atual: Todas as clínicas"': Todas as clínicas
+  - heading "Painel" [level=1]
+  - paragraph: Todas as clínicas
+  - text: Mês
+  - combobox "Mês":
+    - option "Ver 2025"
+    - option "janeiro de 2026"
+    - option "fevereiro de 2026"
+    - option "março de 2026"
+    - option "abril de 2026"
+    - option "maio de 2026"
+    - option "junho de 2026"
+    - option "julho de 2026"
+    - option "agosto de 2026"
+    - option "setembro de 2026"
+    - option "outubro de 2026" [selected]
+    - option "novembro de 2026"
+    - option "dezembro de 2026"
+    - option "Ver 2027"
+  - text: Faturamento
+  - strong: R$ 10.460,00
+  - text: R$ 2.400,00 no mês anterior Resultado
+  - strong: R$ 5.000,00
+  - text: R$ 1.800,00 no mês anterior Atendimentos
+  - strong: "70"
+  - text: Faltas
+  - strong: "4"
+  - heading "Por clínica" [level=2]
+  - term: Clínica
+  - definition: Clínica Centro
+  - term: Faturamento
+  - definition: R$ 5.230,00
+  - term: Resultado
+  - definition: R$ 2.500,00
+  - term: Atendimentos
+  - definition: "35"
+  - term: Faltas
+  - definition: "2"
+  - term: Pendências
+  - definition: 1 pendência
+  - term: Clínica
+  - definition: Clínica Bairro Novo
+  - term: Faturamento
+  - definition: R$ 5.230,00
+  - term: Resultado
+  - definition: R$ 2.500,00
+  - term: Atendimentos
+  - definition: "35"
+  - term: Faltas
+  - definition: "2"
+  - term: Pendências
+  - definition: 1 pendência
