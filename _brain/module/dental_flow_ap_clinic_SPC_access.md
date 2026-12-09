@@ -22,6 +22,8 @@ Em Configurações da conta, o usuário pode ampliar o texto de 100% a 200%, esc
 
 O ensaio local com nginx e certificado de teste confirmou o redirecionamento para HTTPS, HSTS na borda e a rotação do cookie `Secure`, `HttpOnly` e `SameSite=Strict`. O reteste de Convênios acionou o serviço oficial de tradução do VLibras, que respondeu HTTP 500. O plano reúne os resultados e o roteiro de aceite com a clínica.
 
+No ensaio com as imagens publicadas, a sessão continuou válida depois de recriar o contêiner da API com a mesma chave JWT e o mesmo banco MySQL.
+
 A auditoria grava eventos de sessão e alterações nos cadastros da clínica. Os registros identificam a ação, a pessoa que a executou e o registro afetado. Dados enviados nos formulários ficam fora do evento de auditoria.
 
 ## Código e testes

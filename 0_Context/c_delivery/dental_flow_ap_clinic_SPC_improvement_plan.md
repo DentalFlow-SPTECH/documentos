@@ -243,3 +243,9 @@ O aceite com a equipe usa a demonstração fictícia em `http://127.0.0.1:5183/`
 - O VLibras carregou o quadro de orientações. A seleção de uma frase pública gerou `POST /translate` e `traducao2.vlibras.gov.br` respondeu HTTP 500 com `Translation Core Unavailable`. O relato autorizado foi aberto no repositório oficial e o aceite da tradução continua pendente. [Relato #14](https://github.com/spbgovbr-vlibras/vlibras-web-browsers/issues/14)
 - A equipe da clínica está indisponível para o aceite nesta rodada. O ensaio técnico orienta o teste no equipamento que a equipe usa no dia a dia.
 - A correção entrou na `main` do frontend em `f2ad51e`. O GitHub Actions aprovou a validação, os testes com API real e a publicação da imagem para AMD64 e ARM64. [Pipeline do frontend](https://github.com/DentalFlow-SPTECH/frontend/actions/runs/48229024529)
+
+### Validação das imagens publicadas em 09/12/2026
+
+- As imagens do backend `a4cfbc6` e do frontend `f2ad51e` rodaram em um projeto Compose descartável com MySQL fictício e chaves próprias. O Flyway chegou à versão V7 e os quatro cenários do Playwright com API real passaram.
+- Após recriar o contêiner da API com a mesma chave JWT e o mesmo volume, a sessão continuou válida e o Painel manteve os R$ 80,00 de perda confirmada da glosa de teste.
+- O projeto descartável foi removido. A demonstração em `http://127.0.0.1:5183/` continuou com os mesmos contêineres e respondeu HTTP 200 com a API saudável.
