@@ -18,6 +18,8 @@ Em Convênios, a matriz separa consulta, registro e atualização. A Recepção 
 
 Em Configurações da conta, o usuário pode ampliar o texto de 100% a 200%, escolher Claro, Escuro ou Alto contraste e ativar o VLibras. A API lê e grava as preferências com `GET /auth/preferences` e `PUT /auth/preferences`, pelo usuário do token. O Flyway V5 cria a tabela. O widget recebe as orientações fixas da área atual em um quadro isolado do restante da aplicação.
 
+O ensaio local com nginx e certificado de teste confirmou o redirecionamento para HTTPS, HSTS na borda e a rotação do cookie `Secure`, `HttpOnly` e `SameSite=Strict`. O reteste de Convênios acionou o serviço oficial de tradução do VLibras, que respondeu HTTP 500. O plano reúne os resultados e o roteiro de aceite com a clínica.
+
 A auditoria grava eventos de sessão e alterações nos cadastros da clínica. Os registros identificam a ação, a pessoa que a executou e o registro afetado. Dados enviados nos formulários ficam fora do evento de auditoria.
 
 ## Código e testes

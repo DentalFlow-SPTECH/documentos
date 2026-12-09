@@ -223,3 +223,14 @@ Os avisos do kit referem-se à densidade da primeira dobra do Painel, aos contro
 A demonstração de outubro, em `http://127.0.0.1:5183/`, tem R$ 2.380,00 de cobranças com comprovantes pendentes e uma cobrança desse grupo ainda sem valor informado, R$ 840,00 de glosas em aberto e R$ 80,00 de perda confirmada. Os valores são dos registros fictícios do MySQL de demonstração.
 
 A `main` recebeu o backend `a4cfbc6` e o frontend `e20d1f3`. O GitHub concluiu os testes e publicou as duas imagens no Docker Hub para AMD64 e ARM64. No CI do frontend, os quatro fluxos com API real passaram e a cobertura unitária foi de 65,88%. [Pipeline do backend](https://github.com/DentalFlow-SPTECH/backend/actions/runs/48183257933) · [Pipeline do frontend](https://github.com/DentalFlow-SPTECH/frontend/actions/runs/48184984103)
+
+### Reteste do VLibras e ensaio HTTPS
+
+- **VLibras.** O reteste de Convênios abriu o widget oficial e a seleção de uma frase pública voltou a receber HTTP 500 (`Translation Core Unavailable`). A resposta do serviço continua pendente para o aceite da tradução. [Fluxo documentado pelo VLibras](https://www.vlibras.gov.br/doc/widget/functionalities/text-translation.html)
+- **HTTPS.** Um nginx descartável com certificado de teste encadeado a uma autoridade local confirmou redirecionamento HTTP 308, HSTS na página, nos arquivos estáticos, no quadro de Libras e na API, além de login, renovação com rotação e saída. A sessão usou cookie `Secure`, `HttpOnly` e `SameSite=Strict`. O ensaio detectou dois cabeçalhos HSTS na resposta da API quando o nginx e o Spring os enviavam. A configuração validada definiu o nginx como ponto único para aplicar HSTS. A implantação ainda requer o domínio, o certificado válido e os segredos do ambiente de produção.
+
+O aceite com a equipe usa a demonstração fictícia em `http://127.0.0.1:5183/`.
+
+1. Na Recepção, abrir Agenda e Pacientes com Tab e Enter, conferir os destinos permitidos e fechar um diálogo com Esc. Registrar o controle para o qual o foco voltou.
+2. Como Dentista, abrir o Painel de outubro, acessar uma cobrança prioritária, filtrar a fila por situação e abrir a ficha. Conferir se a operadora, o valor glosado e o próximo passo ficam claros.
+3. Em Configurações, aumentar o texto a 200%, conferir a leitura das duas jornadas no dispositivo da pessoa avaliadora e restaurar o padrão. Se a pessoa usa leitor de tela, percorrer os títulos e provocar um erro de preenchimento para verificar o anúncio no equipamento habitual. Registrar dispositivo, tecnologia assistiva e qualquer passo em que houve dificuldade.
