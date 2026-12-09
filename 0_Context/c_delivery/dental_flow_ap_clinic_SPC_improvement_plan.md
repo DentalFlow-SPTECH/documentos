@@ -249,3 +249,90 @@ O aceite com a equipe usa a demonstração fictícia em `http://127.0.0.1:5183/`
 - As imagens do backend `a4cfbc6` e do frontend `f2ad51e` rodaram em um projeto Compose descartável com MySQL fictício e chaves próprias. O Flyway chegou à versão V7 e os quatro cenários do Playwright com API real passaram.
 - Após recriar o contêiner da API com a mesma chave JWT e o mesmo volume, a sessão continuou válida e o Painel manteve os R$ 80,00 de perda confirmada da glosa de teste.
 - O projeto descartável foi removido. A demonstração em `http://127.0.0.1:5183/` continuou com os mesmos contêineres e respondeu HTTP 200 com a API saudável.
+
+### Situação das pendências em 09/12/2026
+
+- **Aceite da equipe.** A equipe da clínica confirmou os três fluxos do roteiro: Recepção em Agenda e Pacientes, Dentista no Painel de outubro e na cobrança de convênio, e a leitura com texto em 200%. O aceite está fechado.
+- **VLibras.** O reteste chamou `POST https://traducao2.vlibras.gov.br/translate` fora do navegador. Frases prontas como "Bom dia" e "Boa tarde" foram traduzidas. Qualquer outro texto, inclusive "Casa", recebeu HTTP 500 (`Translation Core Unavailable`). O defeito está no serviço do governo e atinge também o Connecta Rocinha, que usa o mesmo widget e o mesmo serviço. A pendência fecha quando o serviço voltar e uma orientação do Dental Flow aparecer no avatar. [Relato #14](https://github.com/spbgovbr-vlibras/vlibras-web-browsers/issues/14)
+- **Implantação.** Adiada. O sistema segue em construção e não será disponibilizado à clínica nesta etapa. Hospedagem, domínio, certificado e credenciais de produção serão definidos quando a implantação for retomada. O ensaio HTTPS acima continua como referência.
+
+## 5. Fase 7 — planejamento de 09/12/2026
+
+Pedidos aprovados nesta data. Cada tela nova passa por prévia em imagem antes do código, conforme `frontend/design/correcoes.md`. Cada entrega fecha com testes, verificação do kit e publicação na `main` do repositório afetado.
+
+| Item | Decisão | Situação |
+| --- | --- | --- |
+| 7.1 Executável | Um script por sistema, porta fixa 5180, dados da apresentação e restauração | Concluído (infra `fffc7bf`, `9ae1660`) |
+| 7.2 Login | Cartão central, campos de 60 px e fundo com objetos claros à deriva | Concluído (frontend) |
+| 7.3 Tamanho do texto | Opções 100%, 125% e 150%; correção do menu lateral em 150% | Concluído (frontend e backend) |
+| 7.4 Várias clínicas | Dados separados por clínica e visão "Todas" para a dona | Prévia para aprovação |
+| 7.5 Área do dentista | Agenda própria, horário de trabalho e bloqueios, desempenho | Prévia para aprovação |
+| 7.6 Administração | Perfil técnico separado; a dona só recebe aviso de falha no backup | Prévia para aprovação |
+
+### 7.1 Executável e dados da apresentação
+
+`subir.cmd`, `subir.sh` e `subir.command` instalam ou abrem o Docker, usam o Docker do WSL quando só ele responde, atualizam os repositórios sem alterações locais e montam a API e o site a partir do código irmão. Sem o código, usam as imagens publicadas. `--restaurar-apresentacao` guarda o banco em `infra/backups/` e carrega `infra/docker/db/apresentacao.sql`, com as datas avançadas em semanas inteiras até a semana atual.
+
+Validação: subida e restauração no Windows com build local; Painel de dezembro com R$ 3.372,00 e de novembro com R$ 18.907,00; os três logins entram; avanço de 14 dias testado em transação desfeita, sem troca de dia da semana. `subir.sh` foi conferido com um Docker simulado, porque o WSL da máquina parou de responder; falta o teste em Linux real.
+
+### 7.2 Login
+
+Cartão branco central de até 600 px, título e textos maiores, campos e botão de 60 px. O fundo traz esferas, um anel e um dente em tons claros de sálvia e areia, que se movem devagar em linha quase reta e mudam de direção aos poucos, sem trajeto repetido. Objetos distantes ficam desfocados. O movimento para quando a pessoa pede menos movimento no sistema e não existe no celular nem no alto contraste. A camada é decorativa (`aria-hidden`) e não recebe cliques. [Prévia](previas_login_e_tamanho_do_texto/login_9_opcao_b_deriva.gif)
+
+Feito: `login_backdrop.jsx` e o modelo puro `drift.js` com testes de unidade. O verificador do kit não encontrou falhas; restam dois avisos aceitos (foco inicial no campo Usuário e cartão central ocupando 42% da largura, que é a opção aprovada). O cartão central deixou o botão Entrar no meio da tela e revelou um defeito na busca de procedimento: a lista destacava a opção que aparecia sob o mouse parado, e Seta para baixo e Enter escolhiam o item errado. A lista passou a reagir só ao movimento real do mouse.
+
+### 7.3 Tamanho do texto
+
+A opção do sistema aumenta a fonte sem mudar a largura da tela, então acima de 150% os textos não cabem no layout de computador. O zoom do navegador em 200% troca para o layout de celular e não quebra. [Comparação](previas_login_e_tamanho_do_texto/texto_200_pacientes_sistema.png)
+
+- Opções 100%, 125% e 150%. Valores salvos acima de 150% passam a 150% (migração Flyway e validação da API).
+- O menu lateral não quebra "Atendimento" em 150%.
+- A tela de configurações explica que, para mais de 150%, o zoom do navegador (Ctrl e +) mantém a tela organizada.
+
+Feito: migração `V8__limite_tamanho_texto.sql`, `@Max(150)` na API com teste de integração para 175%, limite e orientação na tela de configurações e menu lateral com largura `max(248px, 14rem)`. [Menu em 150%](previas_login_e_tamanho_do_texto/texto_150_menu_corrigido.png)
+
+### 7.4 Várias clínicas
+
+[Prévia: Painel com todas as clínicas](previas_fase_7/clinicas_painel_todas.png)
+
+
+- Cada clínica tem pacientes, agenda, mapa do dia, estoque e convênios próprios, como hoje.
+- Uma pessoa pode ter acesso a mais de uma clínica (nova tabela de vínculo pessoa–clínica). A dona cadastra clínicas e escolhe quem acessa cada uma.
+- Quem tem mais de uma clínica vê um seletor no topo do menu: "Todas as clínicas", "Clínica 1", "Clínica 2". Quem tem uma só não vê nada novo.
+- "Todas" vale para o Painel e para Convênios, com totais somados e uma tabela por clínica. Agenda, Pacientes, Mapa do dia e Estoque pedem uma clínica escolhida.
+- A API passa a receber a clínica escolhida e confere se a pessoa tem acesso a ela em toda consulta e gravação.
+
+### 7.5 Área do dentista
+
+Prévias: [Agenda](previas_fase_7/dentista_agenda.png), [Horários](previas_fase_7/dentista_horarios.png), [Desempenho](previas_fase_7/dentista_desempenho.png)
+
+
+Página de cada dentista, a partir de Clínica → Dentistas, com três abas:
+
+- **Agenda:** a semana do dentista, com consultas, horários livres e bloqueios.
+- **Horários:** jornada por dia da semana (início, intervalo e fim) e bloqueios com período e motivo (folga, férias, curso). A Agenda e a API recusam consulta fora da jornada ou dentro de um bloqueio.
+- **Desempenho:** atendimentos, faturamento, ticket médio, faltas, cancelamentos e pacientes novos mês a mês, com comparação ao mês anterior.
+
+A dona vê todos os dentistas. A pessoa com perfil Dentista vê a própria página em "Minha agenda". A recepção vê Agenda e Horários, sem Desempenho.
+
+### 7.6 Administração do sistema
+
+Prévias: [Visão geral](previas_fase_7/admin_visao_geral.png), [aviso para a dona](previas_fase_7/dona_aviso_backup.png)
+
+
+Área separada, só para o novo perfil "Administrador do sistema" (equipe técnica). Não aparece no menu da dona, da recepção nem dos dentistas.
+
+- **Saúde:** API e banco no ar, versão em execução, tamanho do banco e espaço livre.
+- **Backups:** cópia automática diária às 3h por um serviço no Compose, com retenção de 7 diárias e 4 semanais; lista, download e restauração com confirmação.
+- **Desempenho:** tempo médio e tempo dos 5% mais lentos por rota, quantidade de erros, nas últimas 24 horas e 7 dias.
+- **Erros recentes:** data, rota, código e mensagem, sem dados de pacientes.
+- **Auditoria:** quem criou, alterou ou removeu cada registro, com filtro por pessoa e período.
+- **Sessões:** sessões abertas por pessoa, com opção de encerrar.
+
+A dona recebe apenas um aviso nas pendências do Painel quando a cópia de segurança do dia anterior não foi feita. Ficam fora: alertas por e-mail, monitoramento externo e rastreio detalhado de acessos.
+
+### Ordem de execução
+
+1. 7.2 e 7.3, já aprovados.
+2. Prévias de 7.4, 7.5 e 7.6 para aprovação.
+3. Backend e frontend de 7.5, depois 7.4 e por fim 7.6, cada um com migração Flyway, testes unitários e de integração com MySQL, E2E com a API real, verificação do kit e publicação na `main`.

@@ -4,6 +4,10 @@ status: validated
 ---
 # Tarefa atual — Revisão do Dental Flow
 
+Em 09/12/2026 começou a Fase 7 do plano: executável único na infra (porta 5180, dados da apresentação e restauração), login em cartão central com fundo à deriva, tamanho do texto limitado a 150% e prévias de várias clínicas, área do dentista e administração, que aguardam aprovação. [Planejamento, decisões e evidências](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#5-fase-7--planejamento-de-09122026).
+
+## Histórico — Revisão de 08/12/2026
+
 Em 08/12/2026, frontend `bb8ca62` e backend `0359c16` integraram a barra lateral verde-petróleo, permissões individuais, avisos e filtros de coluna. A demonstração validada usa `http://127.0.0.1:5183/` e um banco fictício separado. As seis branches antigas de frontend, documentação e infra já integradas à `main` foram removidas do remoto. [Plano, verificações e pendências](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md).
 
 ## Histórico — Publicação de containers
