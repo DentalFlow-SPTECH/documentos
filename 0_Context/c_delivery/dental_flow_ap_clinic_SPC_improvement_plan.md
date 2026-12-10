@@ -406,20 +406,53 @@ Na suíte comum, o teste leva cerca de 10 s. Com `VIDEO_DEMO=1`, ele grava em ri
 
 A validação foi local, com API simulada e o Edge. Não houve teste com pessoas da clínica nas telas novas.
 
-### Administração: proposta em avaliação
+### Administração: Suporte e Cópias de segurança
 
-O usuário discutiu o que o administrador do sistema deve ter. A recomendação aceita começa por dois itens, e as prévias aguardam aprovação antes do código:
+O usuário aprovou as prévias ("Aprovo, implemente") e os dois itens foram implementados:
 
 - **Suporte.**
-  - A dona abre um pedido em "Preciso de ajuda". O pedido leva sozinho a tela, a versão, o navegador e o último erro.
-  - O formulário avisa para não escrever dados de pacientes.
-  - O administrador vê a fila por situação: aberto, em andamento, aguardando a clínica e resolvido. A resposta dele aparece para a clínica.
+  - A conta da clínica abre um pedido em "Preciso de ajuda", no menu da conta.
+  - O pedido leva sozinho:
+    - o nome fixo da tela, tirado da rota e não do título, que pode ter o nome de um paciente;
+    - a versão;
+    - o navegador;
+    - o último erro da API (código, método e rota, sem parâmetros).
+  - O texto com CPF é recusado na tela e na API.
+  - O administrador vê a fila por situação (aberto, em andamento, aguardando a clínica e resolvido), responde e encerra.
+  - A resposta aparece como aviso no Início e no menu da conta.
+  - Backend: Flyway V12 (`suporte_pedido` e `suporte_mensagem`), `/support/tickets` e `/system/support`, com respostas e encerramentos na auditoria.
 - **Cópias de segurança.**
-  - Uma aba própria permite escolher o horário e a retenção das cópias.
-  - Toda semana, um ensaio de restauração restaura a cópia mais nova num banco separado e confere o resultado.
-  - A aba mostra o histórico e o aviso de que não há cópia fora do servidor.
+  - Uma aba própria permite escolher o horário da cópia diária, o dia e o horário do ensaio e quantas cópias diárias e semanais guardar.
+  - O ensaio de restauração roda toda semana ou pelo botão "Ensaiar agora". Ele:
+    1. restaura a cópia mais nova no banco separado `dentalFlowEnsaio`;
+    2. confere o número de registros de cada tabela com o arquivo;
+    3. apaga o banco de ensaio.
+  - O serviço grava cada cópia, ensaio e restauração em `events.log`; a aba mostra esse histórico, com o motivo das falhas.
+  - O aviso de cópia fora do servidor continua enquanto não houver uma.
 
-Prévias: [Suporte](previas_admin/previa_admin_1_suporte.png), [Preciso de ajuda](previas_admin/previa_admin_2_preciso_de_ajuda.png), [Preciso de ajuda no celular](previas_admin/previa_admin_4_preciso_de_ajuda_celular.png) e [Cópias de segurança](previas_admin/previa_admin_3_copias_de_seguranca.png).
+Telas implementadas: [Suporte](previas_admin/final_admin_1_suporte.png), [Preciso de ajuda](previas_admin/final_admin_2_preciso_de_ajuda.png), [Preciso de ajuda no celular](previas_admin/final_admin_4_preciso_de_ajuda_celular.png) e [Cópias de segurança](previas_admin/final_admin_3_copias_de_seguranca.png). As [prévias aprovadas](previas_admin/previa_admin_1_suporte.png) ficam na mesma pasta.
+
+Diferenças em relação às prévias:
+
+- O formulário de agenda ocupa a largura toda, com o histórico embaixo, para os cinco campos caberem numa linha no desktop.
+- Em telas estreitas, a tabela do histórico vira um registro por bloco.
+
+| Verificação | Resultado |
+| --- | --- |
+| Backend `verify` | 146 testes aprovados, incluindo o fluxo de suporte contra MySQL 8.4 real. Cobertura de 93,47% das linhas e 81,35% dos ramos |
+| `npm run check` | Lint sem erros, 92 testes unitários e build aprovados |
+| `npm run coverage` | 122 testes ponta a ponta aprovados e 26 ignorados por projeto ou ambiente. Cobertura de 85,01% das linhas e 74,06% dos ramos |
+| Specs afetadas, depois dos últimos ajustes | `support`, `phase7` e `phase7_a11y`: 16 aprovados no desktop e em 375 px |
+| Ensaio real na demonstração local | O pedido feito pela API foi atendido pelo serviço: 24 tabelas e 2.419 registros conferidos em 17 s. A cópia feita antes da V12 foi recusada com o motivo "o esquema mudou depois da cópia" |
+| Telas | Verificador do kit sem falhas em Suporte e Cópias de segurança. Sem rolagem lateral em 320 px com texto em 200%. axe sem violações no painel de ajuda e nas abas |
+
+Os quatro apontamentos do verificador no painel de ajuda vêm do componente de painel lateral comum ao app, e não do conteúdo novo:
+
+- a guarda de foco do Radix;
+- o botão Fechar só com ícone;
+- a camada que cobre a tela em 320×256.
+
+Mudar esse componente afeta todos os painéis e fica para uma decisão à parte. Não houve teste com pessoas da clínica nem com a equipe técnica.
 
 Ficam para depois:
 

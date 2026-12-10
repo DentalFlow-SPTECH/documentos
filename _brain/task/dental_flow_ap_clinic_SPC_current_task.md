@@ -10,7 +10,17 @@ A execução técnica aprovou 22 cenários da UAT. O VLibras ficou bloqueado na 
 
 ## Painel, Financeiro e vídeo — 09/12/2026
 
-O Painel foi dividido entre a faixa Para resolver do Início, o Painel (atendimentos, pacientes, equipe e mapa de calor) e o Financeiro (extrato e tendência). Também há um vídeo de cerca de 36 s, gravado pelo teste automatizado, com o fluxo principal: cadastro, agendamento e atendimento concluído. As prévias de Suporte e de Cópias de segurança do admin aguardam aprovação. [Registro](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#6-painel-financeiro-e-vídeo-do-fluxo-principal--09122026)
+O Painel foi dividido entre a faixa Para resolver do Início, o Painel (atendimentos, pacientes, equipe e mapa de calor) e o Financeiro (extrato e tendência). Também há um vídeo de cerca de 36 s, gravado pelo teste automatizado, com o fluxo principal: cadastro, agendamento e atendimento concluído. [Registro](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#6-painel-financeiro-e-vídeo-do-fluxo-principal--09122026)
+
+## Administração: Suporte e Cópias de segurança — 09/12/2026
+
+Depois da aprovação das prévias, a entrega trouxe:
+
+- o pedido de ajuda da clínica, com a fila de respostas da equipe técnica;
+- a aba de Cópias de segurança, com agenda configurável, ensaio semanal de restauração num banco separado e histórico;
+- mudanças no backend (V12), na infra (serviço de cópias e concessão no `db-init`), no frontend e nesta documentação.
+
+O ensaio real na demonstração local conferiu 24 tabelas e 2.419 registros. Continuam pendentes o teste com pessoas e a decisão sobre o botão Fechar só com ícone dos painéis. [Registro](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#administração-suporte-e-cópias-de-segurança)
 
 ## Histórico — Revisão de 08/12/2026
 

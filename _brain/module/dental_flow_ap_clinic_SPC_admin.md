@@ -6,7 +6,22 @@ module: admin
 
 A Fase 7 adicionou o perfil técnico `ADMIN`, provisionado pela equipe de operação. O menu administrativo mostra saúde, métricas por rota, erros recentes, cópias, auditoria e sessões. A API separa o painel técnico dos dados operacionais das clínicas. A proprietária recebe no Painel o aviso quando faltar a cópia do dia anterior. [Plano da Fase 7](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#76-administração-do-sistema).
 
-**Proposta de 09/12/2026, ainda não implementada.** Há prévias à espera de aprovação para duas novidades. A primeira é o Suporte: a dona abre um pedido em "Preciso de ajuda", sem dados de pacientes, e o administrador responde numa fila. A segunda é uma aba de Cópias de segurança, com horário e retenção configuráveis e um ensaio semanal de restauração num banco separado. Saúde de filas, manutenção agendada e logs completos ficam para depois. [Proposta](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#administração-proposta-em-avaliação)
+**Suporte e Cópias de segurança, implementados em 09/12/2026.**
+
+A administração está organizada em abas: Visão geral, Suporte, Cópias de segurança, Auditoria e Sessões. A aba aberta fica no endereço, em `?aba=`.
+
+- **Suporte.** A conta da clínica abre pedidos em "Preciso de ajuda", no menu da conta, sem dados de pacientes. O CPF é recusado e a tela anexada vem da rota. A equipe responde e encerra pela fila. A resposta vira aviso no Início.
+- **Cópias de segurança.** Mostra a agenda configurável, o ensaio semanal de restauração no banco separado `dentalFlowEnsaio`, o histórico de `events.log`, o download e a restauração.
+
+Ficam para depois: saúde de filas, manutenção agendada e logs completos. [Registro e validação](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#administração-suporte-e-cópias-de-segurança)
+
+Código:
+
+- frontend: `src/feature/support/` e `src/feature/system/{model,view,view_model}`;
+- backend: `SupportTickets`, `SystemBackups` e Flyway V12;
+- infra: `docker/backup/backup.sh`.
+
+Testes: `test/e2e/support.spec.js`, `test/unit/support_and_backups.test.js`, `SupportTicketsTest`, `SystemBackupsTest` e `MySqlIntegrationTest`.
 
 ## Demonstração histórica de outubro
 
