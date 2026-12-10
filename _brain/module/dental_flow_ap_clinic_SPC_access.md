@@ -12,6 +12,8 @@ O computador tem Início fixo e grupos Atendimento e Gestão com expansão indep
 
 Os painéis da Agenda, de Convênios e do menu Mais devolvem o foco ao acionador ao fechar com Esc. Navegar para outra tela leva o foco ao título. Alterar os parâmetros da tela, como a consulta selecionada, preserva o foco do controle em uso.
 
+Desde a revisão de 10/12/2026, Acessos da clínica volta para Clínica conforme a permissão de consulta, ou para Hoje. Configurações volta à tela de origem com os parâmetros do endereço. O acesso direto usa a entrada do perfil. A troca de senha retorna à seção que a abriu, com Configurações como destino em acesso direto. O Playwright verificou esses caminhos e a confirmação de descarte no Edge em computador e celular emulado com API simulada.
+
 A opção verde-petróleo é a sidebar do tema claro. Os grupos Atendimento e Gestão aparecem quando a conta tem destinos permitidos. O perfil inicial da Recepção dá acesso a Agenda e Pacientes e permite consultar os catálogos usados no agendamento. Um dentista pode liberar áreas adicionais ou restringir ações na matriz individual. Em Acessos da clínica, as colunas Usuário, Perfil e Situação têm filtros antes da paginação.
 
 `GET` e `PUT /user/{id}/permissions` leem e gravam a seleção. O Flyway V6 guarda concessões e retiradas na tabela `permissao_usuario`. A API verifica as dependências entre ações, autoriza os endpoints com as permissões efetivas e devolve `permissions` no login, na renovação e em `/auth/me`. Mapa do dia requer vínculo com dentista. A gestão de acessos exige perfil Dentista.

@@ -190,6 +190,14 @@ Na aferição desta fase, os testes unitários isolados cobriram 15,82% das linh
 
 O aceite com pessoas e leitor de tela continua aberto. O widget oficial do VLibras abriu no quadro isolado e a seleção de uma orientação gerou uma requisição ao serviço de tradução. O serviço respondeu HTTP 500 (`Translation Core Unavailable`) no reteste desta revisão. A demonstração usa HTTP local. HTTPS, HSTS e credenciais de produção dependem do ambiente de implantação.
 
+#### Retorno em Acessos e Conta em 10/12/2026
+
+Acessos da clínica recebeu o mesmo link para Clínica usado em Dentistas e Procedimentos. Se a conta puder gerir usuários mas não consultar Clínica, o link leva para Hoje. Em Configurações da conta, Voltar recupera a tela anterior com os parâmetros do endereço. Em acesso direto, usa Hoje ou Administração do sistema de acordo com o perfil. Em Trocar minha senha, o link e Cancelar retornam a Acessos ou Configurações conforme a origem. Configurações é o destino ao abrir a senha por endereço direto.
+
+`npm run check` aprovou lint, 92 testes unitários e o build. `npm run build:pages` foi aprovado. `npm run test:e2e` registrou 132 aprovações e 26 pulos previstos pela configuração. O Edge com API simulada verificou os retornos, o foco no título, a confirmação de descarte e as três telas em 1440 × 900 e 375 × 812. O axe não apontou violações nessas capturas.
+
+O verificador do kit terminou sem falhas. Sinalizou a repetição de Clínica no menu e no cabeçalho em Acessos, os controles preenchidos da barra lateral e os cartões internos de Configurações. Também sinalizou rolagem lateral na lista de Acessos em desktop com fonte a 200%. Com o link de retorno oculto em uma contraprova, a página manteve a mesma largura de 1687 px. O ensaio usou emulação de celular e dados fictícios. Leitor de tela real e dispositivos físicos ficaram fora da verificação.
+
 ### Revisão do Painel — cobranças de convênio
 
 Prévia aprovada em 08/12/2026. O bloco de convênios fica acima da evolução mensal e abre as cobranças prioritárias. A cobrança é registrada pelo atendimento de convênio de um mapa fechado e tem valor próprio. [Fluxo histórico](dental_flow_ap_clinic_SPC_frontend_clinic_reports.md)
