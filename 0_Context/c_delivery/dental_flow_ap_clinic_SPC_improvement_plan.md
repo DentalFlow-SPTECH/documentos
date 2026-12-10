@@ -486,9 +486,11 @@ Validação:
 - `npm run check` aprovado.
 - 122 testes ponta a ponta aprovados.
 - 85,01% das linhas cobertas.
-- Nenhum botão cortado nos quatro tamanhos conferidos. Não houve teste com pessoas da clínica nem com a equipe técnica.
+- Nenhum botão cortado nos quatro tamanhos conferidos.
 
-Ficam para depois:
+Não houve teste com pessoas da clínica nem com a equipe técnica nas telas de Suporte, Cópias de segurança e nos ajustes dos painéis.
+
+Na Administração, ficam para depois:
 
 - saúde de filas e integrações;
 - manutenção agendada;
