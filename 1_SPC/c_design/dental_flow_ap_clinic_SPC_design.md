@@ -51,7 +51,7 @@ Os tokens de cor, raio e sombra são de `frontend/src/style/tokens.css`. A fonte
 | --muted | #EEE8DF | 238, 232, 223 | Superfície | src/style/tokens.css; uso semântico --muted | --muted-foreground | 4.79 | Sim |
 | --muted-foreground | #5B676C | 91, 103, 108 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --muted-foreground | Não é fundo de texto | 5.83 | Sim para o critério |
 | --border | #EAE3D9 | 234, 227, 217 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --border | Não é fundo de texto | 1.27 | Pendente |
-| --input | #CFC6B9 | 207, 198, 185 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --input | Não é fundo de texto | 1.69 | Pendente |
+| --input | #85817A | 133, 129, 122 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --input | Não é fundo de texto | 3.88 | Sim para o critério |
 | --ring | #0D6E66 | 13, 110, 102 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --ring | Não é fundo de texto | Ver pares na seção 8 | Não aplicável isoladamente |
 | --primary | #0D6E66 | 13, 110, 102 | Superfície | src/style/tokens.css; uso semântico --primary | --primary-foreground | 6.11 | Sim |
 | --primary-hover | #0A5C55 | 10, 92, 85 | Superfície | src/style/tokens.css; uso semântico --primary-hover | --primary-foreground | 7.85 | Sim |
@@ -68,8 +68,8 @@ Os tokens de cor, raio e sombra são de `frontend/src/style/tokens.css`. A fonte
 | --success-soft | #E2F3E8 | 226, 243, 232 | Superfície | src/style/tokens.css; uso semântico --success-soft | --success | 4.65 | Sim |
 | --info | #2F5E9E | 47, 94, 158 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --info | Não é fundo de texto | 5.54 | Sim para o critério |
 | --info-soft | #E5EDF8 | 229, 237, 248 | Superfície | src/style/tokens.css; uso semântico --info-soft | --info | 5.54 | Sim |
-| --whatsapp | #187A43 | 24, 122, 67 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --whatsapp | Não é fundo de texto | 4.71 | Sim para o critério |
-| --whatsapp-soft | #E3F4EA | 227, 244, 234 | Superfície | src/style/tokens.css; uso semântico --whatsapp-soft | --whatsapp | 4.71 | Sim |
+| --whatsapp | #126034 | 18, 96, 52 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --whatsapp | Não é fundo de texto | 6.65 | Sim para o critério |
+| --whatsapp-soft | #DDF5E6 | 221, 245, 230 | Superfície | src/style/tokens.css; uso semântico --whatsapp-soft | --whatsapp | 6.65 | Sim |
 | --chart-in | #2E9D67 | 46, 157, 103 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --chart-in | Não é fundo de texto | 3.42 | Sim para o critério |
 | --chart-out | #E0603C | 224, 96, 60 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --chart-out | Não é fundo de texto | 3.55 | Sim para o critério |
 | --status-agendado-fg | #7A5000 | 122, 80, 0 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --status-agendado-fg | Não é fundo de texto | 7.06 | Sim para o critério |
@@ -90,6 +90,37 @@ Os tokens de cor, raio e sombra são de `frontend/src/style/tokens.css`. A fonte
 | --status-faltou-fg | #934010 | 147, 64, 16 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --status-faltou-fg | Não é fundo de texto | 6.06 | Sim para o critério |
 | --status-faltou-bg | #FCEBDD | 252, 235, 221 | Superfície | src/style/tokens.css; uso semântico --status-faltou-bg | --status-faltou-fg | 6.06 | Sim |
 | --status-faltou-bar | #E07B3F | 224, 123, 63 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --status-faltou-bar | Não é fundo de texto | Ver pares na seção 8 | Não aplicável isoladamente |
+| --sidebar | #164742 | 22, 71, 66 | Superfície | src/style/tokens.css; uso semântico --sidebar | --sidebar-text | 9.95 | Sim |
+| --sidebar-control | #20564E | 32, 86, 78 | Superfície | src/style/tokens.css; uso semântico --sidebar-control | --sidebar-text | 8.01 | Sim |
+| --sidebar-border | #508278 | 80, 130, 120 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --sidebar-border | Não é fundo de texto | Ver pares na seção 8 | Não aplicável isoladamente |
+| --sidebar-hover | #2A6058 | 42, 96, 88 | Superfície | src/style/tokens.css; uso semântico --sidebar-hover | --sidebar-text | 6.88 | Sim |
+| --sidebar-text | #F5FBF8 | 245, 251, 248 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --sidebar-text | Não é fundo de texto | 9.95 | Sim para o critério |
+| --sidebar-muted | #D1EAE2 | 209, 234, 226 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --sidebar-muted | Não é fundo de texto | 8.23 | Sim para o critério |
+| --sidebar-primary | #AEEADB | 174, 234, 219 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --sidebar-primary | Não é fundo de texto | 7.74 | Sim para o critério |
+| --sidebar-active | #CBEDE2 | 203, 237, 226 | Superfície | src/style/tokens.css; uso semântico --sidebar-active | --sidebar-on-active | 9.59 | Sim |
+| --sidebar-on-active | #123D36 | 18, 61, 54 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --sidebar-on-active | Não é fundo de texto | 9.59 | Sim para o critério |
+| --sidebar-marker | #0D6E66 | 13, 110, 102 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --sidebar-marker | Não é fundo de texto | Ver pares na seção 8 | Não aplicável isoladamente |
+| --whatsapp-fill | #32D878 | 50, 216, 120 | Superfície | src/style/tokens.css; uso semântico --whatsapp-fill | --whatsapp-foreground | 8.21 | Sim |
+| --whatsapp-hover | #55E695 | 85, 230, 149 | Superfície | src/style/tokens.css; uso semântico --whatsapp-hover | --whatsapp-foreground | 9.6 | Sim |
+| --whatsapp-foreground | #102A1A | 16, 42, 26 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --whatsapp-foreground | Não é fundo de texto | 8.21 | Sim para o critério |
+| --inverse-surface | #1B2529 | 27, 37, 41 | Superfície | src/style/tokens.css; uso semântico --inverse-surface | --inverse-foreground | 15.63 | Sim |
+| --inverse-foreground | #FFFFFF | 255, 255, 255 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --inverse-foreground | Não é fundo de texto | 15.63 | Sim para o critério |
+| --inverse-muted | #C9D2D5 | 201, 210, 213 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --inverse-muted | Não é fundo de texto | 10.17 | Sim para o critério |
+| --libras-bg | #064DA5 | 6, 77, 165 | Superfície | src/style/tokens.css; uso semântico --libras-bg | --libras-fg | 8.04 | Sim |
+| --libras-fg | #FFFFFF | 255, 255, 255 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --libras-fg | Não é fundo de texto | 8.04 | Sim para o critério |
+| --libras-border | #9BB8DD | 155, 184, 221 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --libras-border | Não é fundo de texto | Ver pares na seção 8 | Não aplicável isoladamente |
+| --on-accent | #FFFFFF | 255, 255, 255 | Texto, borda, foco ou gráfico | src/style/tokens.css; uso semântico --on-accent | Não é fundo de texto | 5.25 | Sim para o critério |
+| --drift-sage-1 | #FBFDFC | 251, 253, 252 | Decorativo | src/style/tokens.css; fundo da tela Entrar | Não é fundo de texto | Sem texto sobre a cor | Não aplicável (decorativo) |
+| --drift-sage-2 | #DCEAE6 | 220, 234, 230 | Decorativo | src/style/tokens.css; fundo da tela Entrar | Não é fundo de texto | Sem texto sobre a cor | Não aplicável (decorativo) |
+| --drift-sage-3 | #BCD5CF | 188, 213, 207 | Decorativo | src/style/tokens.css; fundo da tela Entrar | Não é fundo de texto | Sem texto sobre a cor | Não aplicável (decorativo) |
+| --drift-sage-4 | #ADCAC3 | 173, 202, 195 | Decorativo | src/style/tokens.css; fundo da tela Entrar | Não é fundo de texto | Sem texto sobre a cor | Não aplicável (decorativo) |
+| --drift-sand-1 | #FFFFFF | 255, 255, 255 | Decorativo | src/style/tokens.css; fundo da tela Entrar | Não é fundo de texto | Sem texto sobre a cor | Não aplicável (decorativo) |
+| --drift-sand-2 | #F4EDE7 | 244, 237, 231 | Decorativo | src/style/tokens.css; fundo da tela Entrar | Não é fundo de texto | Sem texto sobre a cor | Não aplicável (decorativo) |
+| --drift-sand-3 | #E8DBD1 | 232, 219, 209 | Decorativo | src/style/tokens.css; fundo da tela Entrar | Não é fundo de texto | Sem texto sobre a cor | Não aplicável (decorativo) |
+| --drift-sand-4 | #DFCFC3 | 223, 207, 195 | Decorativo | src/style/tokens.css; fundo da tela Entrar | Não é fundo de texto | Sem texto sobre a cor | Não aplicável (decorativo) |
+| --drift-tooth-light | #FFFFFF | 255, 255, 255 | Decorativo | src/style/tokens.css; fundo da tela Entrar | Não é fundo de texto | Sem texto sobre a cor | Não aplicável (decorativo) |
+| --drift-tooth-mid | #EEF5F3 | 238, 245, 243 | Decorativo | src/style/tokens.css; fundo da tela Entrar | Não é fundo de texto | Sem texto sobre a cor | Não aplicável (decorativo) |
+| --drift-tooth-dark | #C9DDD8 | 201, 221, 216 | Decorativo | src/style/tokens.css; fundo da tela Entrar | Não é fundo de texto | Sem texto sobre a cor | Não aplicável (decorativo) |
 
 ### Tipografia
 
@@ -1493,8 +1524,8 @@ Checklist verificável; itens sem conclusão ficam abertos. Testes automatizados
 | --warning | --warning-soft | 6.31:1 | 4,5:1 texto normal | Atende ao par |
 | --success | --success-soft | 4.65:1 | 4,5:1 texto normal | Atende ao par |
 | --info | --info-soft | 5.54:1 | 4,5:1 texto normal | Atende ao par |
-| --whatsapp | --whatsapp-soft | 4.71:1 | 4,5:1 texto normal | Atende ao par |
-| --input | --card | 1.69:1 | 3:1 não textual | Pendente |
+| --whatsapp | --whatsapp-soft | 6.65:1 | 4,5:1 texto normal | Atende ao par |
+| --input | --card | 3.88:1 | 3:1 não textual | Atende ao par |
 | --border | --card | 1.27:1 | 3:1 não textual | Pendente |
 | --chart-in | --card | 3.42:1 | 3:1 não textual | Atende ao par |
 | --chart-out | --card | 3.55:1 | 3:1 não textual | Atende ao par |
