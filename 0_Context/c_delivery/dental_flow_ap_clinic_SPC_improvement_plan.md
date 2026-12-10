@@ -470,7 +470,23 @@ Seguem dois apontamentos que não são falhas da tela real:
 - a guarda de foco do Radix, que só aparece na cópia estática;
 - o painel cobrindo a tela em 320×256, que é a própria folha aberta.
 
-Pendência vista nas capturas: em 320 px com texto em 200%, a linha WhatsApp, Ligar e Ficha da consulta não quebra e o botão Ficha sai da tela. Isso já acontecia antes e pede prévia própria. Não houve teste com pessoas da clínica nem com a equipe técnica.
+As capturas mostraram que, em 320 px com texto em 200%, a linha WhatsApp, Ligar e Ficha da consulta não quebrava e o botão Ficha saía da tela. O usuário aprovou as [prévias](previas_acoes_consulta/previa_acoes_4_320px_texto_200.png) ("Aprovo, aplique") e a correção foi aplicada:
+
+- Os três botões dividem a largura igualmente.
+- Quando falta espaço, eles quebram linha:
+  - com texto em 150%, o botão Ficha desce e ocupa a linha toda;
+  - em 320 px com texto em 200%, os três ficam um abaixo do outro.
+- O botão Ligar passou a ter 44 px de altura, como os outros dois.
+- A correção vale para o painel da consulta e para o cartão lateral do Início.
+
+Capturas: [celular com texto em 150%](previas_acoes_consulta/final_acoes_1_celular_texto_150.png), [320 px com texto em 200%](previas_acoes_consulta/final_acoes_2_320px_texto_200.png) e [Início com texto em 200%](previas_acoes_consulta/final_acoes_3_inicio_texto_200.png).
+
+Validação:
+
+- `npm run check` aprovado.
+- 122 testes ponta a ponta aprovados.
+- 85,01% das linhas cobertas.
+- Nenhum botão cortado nos quatro tamanhos conferidos. Não houve teste com pessoas da clínica nem com a equipe técnica.
 
 Ficam para depois:
 
