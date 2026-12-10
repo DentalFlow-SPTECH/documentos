@@ -20,7 +20,7 @@ Depois da aprovação das prévias, a entrega trouxe:
 - a aba de Cópias de segurança, com agenda configurável, ensaio semanal de restauração num banco separado e histórico;
 - mudanças no backend (V12), na infra (serviço de cópias e concessão no `db-init`), no frontend e nesta documentação.
 
-O ensaio real na demonstração local conferiu 24 tabelas e 2.419 registros. Continuam pendentes o teste com pessoas e a decisão sobre o botão Fechar só com ícone dos painéis. [Registro](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#administração-suporte-e-cópias-de-segurança)
+O ensaio real na demonstração local conferiu 24 tabelas e 2.419 registros. Na sequência, o botão Fechar dos painéis ganhou texto, conforme a prévia aprovada. Continuam pendentes o teste com pessoas e a linha WhatsApp, Ligar e Ficha da consulta, que sai da tela em 320 px com texto em 200%. [Registro](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#administração-suporte-e-cópias-de-segurança)
 
 ## Histórico — Revisão de 08/12/2026
 

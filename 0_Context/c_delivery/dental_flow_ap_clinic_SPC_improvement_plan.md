@@ -446,13 +446,31 @@ Diferenças em relação às prévias:
 | Ensaio real na demonstração local | O pedido feito pela API foi atendido pelo serviço: 24 tabelas e 2.419 registros conferidos em 17 s. A cópia feita antes da V12 foi recusada com o motivo "o esquema mudou depois da cópia" |
 | Telas | Verificador do kit sem falhas em Suporte e Cópias de segurança. Sem rolagem lateral em 320 px com texto em 200%. axe sem violações no painel de ajuda e nas abas |
 
-Os quatro apontamentos do verificador no painel de ajuda vêm do componente de painel lateral comum ao app, e não do conteúdo novo:
+O verificador também apontou que o botão Fechar dos painéis laterais tinha só o ícone ×. Depois de aprovar as [prévias](previas_fechar/previa_fechar_1_consulta_computador.png) ("Aprovo, aplique"), o botão passou a ser uma pílula com ícone e a palavra "Fechar" em todos os painéis:
 
-- a guarda de foco do Radix;
-- o botão Fechar só com ícone;
-- a camada que cobre a tela em 320×256.
+- consulta;
+- Para resolver;
+- Convênios;
+- Estoque;
+- área do dentista;
+- Preciso de ajuda;
+- menu do celular.
 
-Mudar esse componente afeta todos os painéis e fica para uma decisão à parte. Não houve teste com pessoas da clínica nem com a equipe técnica.
+Com texto ampliado, o botão desce para a linha abaixo do título. Capturas: [computador](previas_fechar/final_fechar_1_consulta_computador.png), [celular](previas_fechar/final_fechar_2_consulta_celular.png) e [320 px com texto em 200%](previas_fechar/final_fechar_3_consulta_320px_texto_200.png).
+
+Validação:
+
+- `npm run check` aprovado;
+- 122 testes ponta a ponta aprovados, com 85% das linhas cobertas;
+- 40 testes das telas com painéis aprovados de novo depois do ajuste do cabeçalho;
+- o verificador deixou de apontar o controle só com ícone.
+
+Seguem dois apontamentos que não são falhas da tela real:
+
+- a guarda de foco do Radix, que só aparece na cópia estática;
+- o painel cobrindo a tela em 320×256, que é a própria folha aberta.
+
+Pendência vista nas capturas: em 320 px com texto em 200%, a linha WhatsApp, Ligar e Ficha da consulta não quebra e o botão Ficha sai da tela. Isso já acontecia antes e pede prévia própria. Não houve teste com pessoas da clínica nem com a equipe técnica.
 
 Ficam para depois:
 
