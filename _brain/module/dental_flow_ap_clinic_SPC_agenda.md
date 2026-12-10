@@ -14,6 +14,7 @@ Em 08/12/2026, a Agenda consulta semana, três dias ou mês em uma requisição 
 - A Agenda usa grade semanal quando o espaço comporta os cartões. Em celular ou com texto ampliado, mostra uma lista por dia com horários e situações. Período, dentista e consulta selecionada ficam na URL.
 - Consulta, criação, remarcação, confirmação e baixa, cancelamento e falta têm permissões próprias. Remarcar pelo formulário preserva a situação da consulta no servidor.
 - Avisos de situação expiram automaticamente e mudanças sucessivas na mesma consulta substituem o aviso anterior.
+- O painel da consulta fecha pelo botão "× Fechar". Os botões WhatsApp, Ligar e Ficha dividem a largura e quebram linha quando falta espaço ou o texto está ampliado, também no cartão lateral do Início (09/12/2026). [Registro](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_improvement_plan.md#administração-suporte-e-cópias-de-segurança)
 
 ## Código e testes
 
