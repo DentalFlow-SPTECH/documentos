@@ -4,6 +4,14 @@
 
 A entrega atual usa imagens públicas de frontend/backend e MySQL via Compose, conforme a [fonte operacional](../e_operation/dental_flow_cd_infrastructure_SPC_container_delivery.md). Os trechos abaixo sobre snapshot local e acesso demonstrativo registram etapas anteriores; o sistema integrado atual usa a API com sessão JWT (token em memória e cookie HttpOnly de renovação, desde 05/12/2026), conforme o README do frontend. Esta atualização de infraestrutura não altera contratos funcionais.
 
+## Agenda e cadastro de paciente
+
+O agendamento passa a data, o horário e o dentista selecionados pela URL ao abrir o cadastro de paciente. O retorno recupera a seleção ao salvar ou cancelar. Quando o cadastro é salvo, o retorno também recebe o ID do paciente criado e o seleciona no formulário.
+
+O formulário valida datas e horários passados ao enviar. A API decide se a reserva pode ser gravada usando seu próprio relógio e devolve HTTP 409 com `AGD002` se o horário já passou. A edição de observações preserva o horário original ao enviar a consulta à API.
+
+Na verificação de 11/12/2026, os dois formulários couberam em 1440, 900, 375 e 320 px sem rolagem lateral. O verificador do kit sinalizou o nome acessível do avatar compacto nas larguras de 900 px ou menos, além de avisos sobre ações visíveis e a pontuação de metadados. A verificação usou Edge, teclado e dados fictícios. Leitor de tela e dispositivo físico ficaram fora dessa rodada.
+
 ## Registro anterior
 
 Decisão de destino confirmada: React + Vite + JavaScript/JSX + CSS Modules + MVVM. Estado da implementação e verificações: [plano de execução](../../0_Context/c_delivery/dental_flow_ap_clinic_SPC_frontend_refactor.md).
